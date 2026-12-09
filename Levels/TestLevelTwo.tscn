@@ -2234,7 +2234,7 @@ sky_material = SubResource("ProceduralSkyMaterial_7a8fh")
 
 [sub_resource type="Environment" id="Environment_ttpud"]
 background_mode = 1
-background_color = Color(1, 0, 0, 1)
+background_color = Color(0.38170326, 0.38170323, 0.38170323, 1)
 sky = SubResource("Sky_vyp0t")
 
 [node name="TestLevelTwo" type="Node3D" unique_id=2038518312]
