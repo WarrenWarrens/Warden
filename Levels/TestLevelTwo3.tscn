@@ -1,0 +1,186 @@
+[gd_scene format=4 uid="uid://dxl7c4gpw5k28"]
+
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://Scenes/Player.tscn" id="1_pnk82"]
+[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="2_8j1uh"]
+[ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="3_lrl1f"]
+[ext_resource type="Material" uid="uid://b8ntn6a4dso7m" path="res://textures/Red/texture_01.tres" id="4_5xh23"]
+[ext_resource type="Material" uid="uid://1l12dwauvitp" path="res://textures/Purple/texture_01.tres" id="5_d1eju"]
+[ext_resource type="Material" uid="uid://22t3h6i5hp8f" path="res://textures/Orange/texture_06.tres" id="6_pnk82"]
+[ext_resource type="Material" uid="uid://ux1vf4em01ib" path="res://textures/Green/texture_01.tres" id="7_8j1uh"]
+[ext_resource type="Material" uid="uid://biv2bpqkscxey" path="res://textures/Light/texture_01.tres" id="8_5xh23"]
+[ext_resource type="Texture2D" uid="uid://d321aug37t6jm" path="res://textures/Orange/texture_08.png" id="9_d1eju"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7a8fh"]
+
+[sub_resource type="Sky" id="Sky_vyp0t"]
+sky_material = SubResource("ProceduralSkyMaterial_7a8fh")
+
+[sub_resource type="Environment" id="Environment_ttpud"]
+background_mode = 2
+sky = SubResource("Sky_vyp0t")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pnk82"]
+albedo_texture = ExtResource("9_d1eju")
+metallic_specular = 0.0
+texture_filter = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8j1uh"]
+_surfaces = [{
+"aabb": AABB(-64, -32, -64, 127.5, 32, 128),
+"attribute_data": PackedByteArray("AAD+vwAAAAAAAABAAAAAAAAAAEAAAIA/AAD+vwAAgD8AAABAAACAPwAAAMAAAIA/AAAAwAAAAAAAAABAAAAAAAAAAMAAAABAAAAAwAAA/r8AAABAAAD+vwAAAEAAAABAAAAAQAAAAEAAAADAAAAAQAAAAMAAAP6/AAAAQAAA/r8AAADAAAAAAAAAAEAAAAAAAAAAQAAAgD8AAADAAACAPwAA/j8AAIA/AAAAwAAAgD8AAADAAAAAAAAA/j8AAAAA"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": ExtResource("4_5xh23"),
+"name": "Red/texture_01",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAB+QgAAAAAAAIDCAACAwgAAAAAAAIDCAACAwgAAAMIAAIDCAAB+QgAAAMIAAIDCAACAwgAAAMIAAIBCAACAwgAAAMIAAIDCAACAwgAAAAAAAIDCAACAwgAAAAAAAIBCAACAwgAAAMIAAIBCAAB+QgAAAMIAAIBCAAB+QgAAAMIAAIDCAACAwgAAAMIAAIDCAACAwgAAAAAAAIBCAACAwgAAAAAAAIDCAAB+QgAAAAAAAIDCAAB+QgAAAAAAAIBCAAB+QgAAAAAAAIBCAAB+QgAAAAAAAIDCAAB+QgAAAMIAAIDCAAB+QgAAAMIAAIBCAAB+QgAAAMIAAIBCAACAwgAAAMIAAIBCAACAwgAAAAAAAIBCAAB+QgAAAAAAAIBC/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}, {
+"aabb": AABB(-71.5, -32, -176, 7.5, 142, 304),
+"attribute_data": PackedByteArray("AAAAQAAAXMAAAA9AAABcwAAAD0AAAIA/AAAAQAAAgD8AAIBAAACAPwAAsMAAAIA/AACwwAAAXMAAAIBAAABcwAAAgMAAAA9AAACAwAAAAEAAALBAAAAAQAAAsEAAAA9AAACAQAAAD0AAALDAAAAPQAAAsMAAAABAAACAQAAAAEAAAIDAAABcwAAAsEAAAFzAAACwQAAAgD8AAIDAAACAPwAAAMAAAIA/AAAPwAAAgD8AAA/AAABcwAAAAMAAAFzA"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": ExtResource("5_d1eju"),
+"name": "Purple/texture_01",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACAwgAA3EIAADDDAACPwgAA3EIAADDDAACPwgAAAMIAADDDAACAwgAAAMIAADDDAACPwgAAAMIAAABDAACPwgAAAMIAADDDAACPwgAA3EIAADDDAACPwgAA3EIAAABDAACPwgAAAMIAAABDAACAwgAAAMIAAABDAACAwgAAAMIAADDDAACPwgAAAMIAADDDAACPwgAA3EIAAABDAACPwgAA3EIAADDDAACAwgAA3EIAADDDAACAwgAA3EIAAABDAACAwgAA3EIAAABDAACAwgAA3EIAADDDAACAwgAAAMIAADDDAACAwgAAAMIAAABDAACAwgAAAMIAAABDAACPwgAAAMIAAABDAACPwgAA3EIAAABDAACAwgAA3EIAAABD/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}, {
+"aabb": AABB(-64, 0, -64, 32, 10, 48),
+"attribute_data": PackedByteArray("AACAPwAAoL4AAABAAACgvgAAAEAAAAAAAACAPwAAAAAAAAC/AAAAAAAAAMAAAAAAAAAAwAAAoL4AAAC/AACgvgAAAD8AAABAAAAAPwAAgD8AAABAAACAPwAAAEAAAABAAAAAvwAAAEAAAADAAAAAQAAAAMAAAIA/AAAAvwAAgD8AAAA/AACgvgAAAEAAAKC+AAAAQAAAAAAAAAA/AAAAAAAAgL8AAAAAAAAAwAAAAAAAAADAAACgvgAAgL8AAKC+"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": ExtResource("6_pnk82"),
+"name": "Orange/texture_06",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAwgAAIEEAAIDCAACAwgAAIEEAAIDCAACAwgAAAAAAAIDCAAAAwgAAAAAAAIDCAACAwgAAAAAAAIDBAACAwgAAAAAAAIDCAACAwgAAIEEAAIDCAACAwgAAIEEAAIDBAACAwgAAAAAAAIDBAAAAwgAAAAAAAIDBAAAAwgAAAAAAAIDCAACAwgAAAAAAAIDCAACAwgAAIEEAAIDBAACAwgAAIEEAAIDCAAAAwgAAIEEAAIDCAAAAwgAAIEEAAIDBAAAAwgAAIEEAAIDBAAAAwgAAIEEAAIDCAAAAwgAAAAAAAIDCAAAAwgAAAAAAAIDBAAAAwgAAAAAAAIDBAACAwgAAAAAAAIDBAACAwgAAIEEAAIDBAAAAwgAAIEEAAIDB/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}, {
+"aabb": AABB(-64, -13.5, -80, 127.5, 45.5, 16),
+"attribute_data": PackedByteArray("AAD+vwAAgL8AAABAAACAvwAAAEAAANg+AAD+vwAA2D4AAADAAADYPgAAIMAAANg+AAAgwAAAgL8AAADAAACAvwAAAEAAAABAAAAAQAAA/r8AACBAAAD+vwAAIEAAAABAAAAAwAAAAEAAACDAAAAAQAAAIMAAAP6/AAAAwAAA/r8AAABAAACAvwAAIEAAAIC/AAAgQAAA2D4AAABAAADYPgAA/j8AANg+AAAAwAAA2D4AAADAAACAvwAA/j8AAIC/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": ExtResource("7_8j1uh"),
+"name": "Green/texture_01",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAB+QgAAAEIAAKDCAACAwgAAAEIAAKDCAACAwgAAWMEAAKDCAAB+QgAAWMEAAKDCAACAwgAAWMEAAIDCAACAwgAAWMEAAKDCAACAwgAAAEIAAKDCAACAwgAAAEIAAIDCAACAwgAAWMEAAIDCAAB+QgAAWMEAAIDCAAB+QgAAWMEAAKDCAACAwgAAWMEAAKDCAACAwgAAAEIAAIDCAACAwgAAAEIAAKDCAAB+QgAAAEIAAKDCAAB+QgAAAEIAAIDCAAB+QgAAAEIAAIDCAAB+QgAAAEIAAKDCAAB+QgAAWMEAAKDCAAB+QgAAWMEAAIDCAAB+QgAAWMEAAIDCAACAwgAAWMEAAIDCAACAwgAAAEIAAIDCAAB+QgAAAEIAAIDC/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}, {
+"aabb": AABB(-64, 0, -64, 48, 10, 56.5),
+"attribute_data": PackedByteArray("AAAMPwAAkL4AAIA/AACQvgAAgD8AAIi+AAAMPwAAiL4AAAS/AACIvgAAir8AAIi+AACKvwAAkL4AAAS/AACQvgAABD8AAIA/AAAEPwAADD8AAIo/AAAMPwAAij8AAIA/AAAEvwAAgD8AAIq/AACAPwAAir8AAAw/AAAEvwAADD8AAAQ/AACQvgAAij8AAJC+AACKPwAAiL4AAAQ/AACIvgAADL8AAIi+AACAvwAAiL4AAIC/AACQvgAADL8AAJC+AACAPwAAoL4AAIA/AAAAAAAAAD8AAAAAAADwvwAAAAAAAADAAAAAAAAAAMAAAKC+AADwvwAAoL4AAPA/AACAPwAA8D8AAAA/AAAAQAAAAD8AAABAAACAPwAA8D8AAAA/AAAAQAAAAD8AAABAAAAAAAAA8D8AAAAAAAAAvwAAAAAAAIC/AAAAAAAAgL8AAKC+AAB8PwAAoL4AAHw/AAAAAAAAID8AAAAAAADwvwAAAAAAAADAAAAAAAAAAMAAAKC+AADwvwAAoL4AAPA/AAB8PwAA8D8AACA/AAAAQAAAID8AAABAAAB8PwAA8D8AALg+AAAAQAAAuD4AAABAAAAAAAAA8D8AAAAAAAAgvwAAAAAAAHy/AAAAAAAAfL8AAKC+AAAgPwAAQL4AAJg/AABAvgAAmD8AADC+AAAgPwAAML4AAIC+AAAwvgAAAL8AADC+AAAAvwAAQL4AAIC+AABAvgAAgD4AAJg/AACAPgAAID8AAAA/AAAgPwAAAD8AAJg/AACAvgAAmD8AAAC/AACYPwAAAL8AACA/AACAvgAAID8AAIA+AABAvgAAAD8AAEC+AAAAPwAAML4AAIA+AAAwvgAAIL8AADC+AACYvwAAML4AAJi/AABAvgAAIL8AAEC+AACAPwAAUL4AALY/AABQvgAAtj8AAEC+AACAPwAAQL4AAGC+AABAvgAAAL8AAEC+AAAAvwAAUL4AAGC+AABQvgAAYD4AALY/AABgPgAAgD8AAAA/AACAPwAAAD8AALY/AABgvgAAtj8AAAC/AAC2PwAAAL8AAIA/AABgvgAAgD8AAGA+AABQvgAAAD8AAFC+AAAAPwAAQL4AAGA+AABAvgAAgL8AAEC+AAC2vwAAQL4AALa/AABQvgAAgL8AAFC+"),
+"format": 34359742487,
+"index_count": 156,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGwAcAB0AGwAdAB4AHwAgACEAHwAhACIAIwAkACUAIwAlACYAJwAoACkAKgArACwALQAuAC8ALQAvADAAMQAyADMAMQAzADQANQA2ADcANQA3ADgAOQA6ADsAPAA9AD4APAA+AD8AQABBAEIAQABCAEMARABFAEYARABGAEcASABJAEoASABKAEsATABNAE4ATABOAE8AUABRAFIAUABSAFMAVABVAFYAVABWAFcAWABZAFoAWABaAFsAXABdAF4AXABeAF8AYABhAGIAYABiAGMAZABlAGYAZABmAGcAaABpAGoAaABqAGsA"),
+"material": ExtResource("8_5xh23"),
+"name": "Light/texture_01",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 108,
+"vertex_data": PackedByteArray("AACMwQAAsEAAAMzBAAAAwgAAsEAAAMzBAAAAwgAAoEAAAMzBAACMwQAAoEAAAMzBAAAAwgAAoEAAAPDAAAAAwgAAoEAAAMzBAAAAwgAAsEAAAMzBAAAAwgAAsEAAAPDAAAAAwgAAoEAAAPDAAACMwQAAoEAAAPDAAACMwQAAoEAAAMzBAAAAwgAAoEAAAMzBAAAAwgAAsEAAAPDAAAAAwgAAsEAAAMzBAACMwQAAsEAAAMzBAACMwQAAsEAAAPDAAACMwQAAsEAAAPDAAACMwQAAsEAAAMzBAACMwQAAoEAAAMzBAACMwQAAoEAAAPDAAACMwQAAoEAAAPDAAAAAwgAAoEAAAPDAAAAAwgAAsEAAAPDAAACMwQAAsEAAAPDAAAAAwgAAIEEAAIDCAAAAwgAAAAAAAIDCAACAwQAAAAAAAIDCAAAAwgAAAAAAAHDCAAAAwgAAAAAAAIDCAAAAwgAAIEEAAIDCAAAAwgAAIEEAAHDCAAAAwgAAAAAAAHDCAACAwQAAAAAAAHDCAACAwQAAAAAAAIDCAAAAwgAAAAAAAIDCAAAAwgAAIEEAAHDCAAAAwgAAIEEAAIDCAACAwQAAAAAAAIDCAACAwQAAAAAAAHDCAACAwQAAAAAAAHDCAAAAwgAAAAAAAHDCAAAAwgAAIEEAAHDCAAAAwgAAIEEAAD7CAAAAwgAAAAAAAD7CAACkwQAAAAAAAD7CAAAAwgAAAAAAAC7CAAAAwgAAAAAAAD7CAAAAwgAAIEEAAD7CAAAAwgAAIEEAAC7CAAAAwgAAAAAAAC7CAACkwQAAAAAAAC7CAACkwQAAAAAAAD7CAAAAwgAAAAAAAD7CAAAAwgAAIEEAAC7CAAAAwgAAIEEAAD7CAACkwQAAAAAAAD7CAACkwQAAAAAAAC7CAACkwQAAAAAAAC7CAAAAwgAAAAAAAC7CAAAAwgAAIEEAAC7CAAACwgAAQEAAAITBAABKwgAAQEAAAITBAABKwgAAIEAAAITBAAACwgAAIEAAAITBAABKwgAAIEAAAAjBAABKwgAAIEAAAITBAABKwgAAQEAAAITBAABKwgAAQEAAAAjBAABKwgAAIEAAAAjBAAACwgAAIEAAAAjBAAACwgAAIEAAAITBAABKwgAAIEAAAITBAABKwgAAQEAAAAjBAABKwgAAQEAAAITBAAACwgAAQEAAAITBAAACwgAAQEAAAAjBAAACwgAAQEAAAAjBAAACwgAAQEAAAITBAAACwgAAIEAAAITBAAACwgAAIEAAAAjBAAACwgAAIEAAAAjBAABKwgAAIEAAAAjBAABKwgAAQEAAAAjBAAACwgAAQEAAAAjBAABKwgAAAEAAAIzBAACAwgAAAEAAAIzBAACAwgAAwD8AAIzBAABKwgAAwD8AAIzBAACAwgAAwD8AAAjBAACAwgAAwD8AAIzBAACAwgAAAEAAAIzBAACAwgAAAEAAAAjBAACAwgAAwD8AAAjBAABKwgAAwD8AAAjBAABKwgAAwD8AAIzBAACAwgAAwD8AAIzBAACAwgAAAEAAAAjBAACAwgAAAEAAAIzBAABKwgAAAEAAAIzBAABKwgAAAEAAAAjBAABKwgAAAEAAAAjBAABKwgAAAEAAAIzBAABKwgAAwD8AAIzBAABKwgAAwD8AAAjBAABKwgAAwD8AAAjBAACAwgAAwD8AAAjBAACAwgAAAEAAAAjBAABKwgAAAEAAAAjB/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+//////wAA/7//////AAD/v/////8AAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//7//fwAA//////9/AAD//////38AAP//////fwAA/////zqxxM7//wAAOrHEzv//AAA6scTO//8AADqxxM7//wAA/3//f////7//f/9/////v/9//3////+//////wAA/7//////AAD/v/////8AAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//7//fwAA//////9/AAD//////38AAP//////fwAA/////4i7dsT//wAAiLt2xP//AACIu3bE//8AAIi7dsT//wAA/3//f////7//f/9/////v/9//3////+//////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+//////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}, {
+"aabb": AABB(0, 0, -48, 16, 16, 16),
+"attribute_data": PackedByteArray("AAAAwAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAwAAAAAAAAIDAAAAAAAAAwMAAAAAAAADAwAAAAMAAAIDAAAAAwAAAgEAAAAAAAACAQAAAAMAAAMBAAAAAwAAAwEAAAAAAAACAwAAAAAAAAMDAAAAAAAAAwMAAAADAAACAwAAAAMAAAIBAAAAAwAAAwEAAAADAAADAQAAAAAAAAIBAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAEAAAADA"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_pnk82"),
+"name": "Orange/texture_08",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AACAQQAAgEEAAEDCAAAAAAAAgEEAAEDCAAAAAAAAAAAAAEDCAACAQQAAAAAAAEDCAAAAAAAAAAAAAADCAAAAAAAAAAAAAEDCAAAAAAAAgEEAAEDCAAAAAAAAgEEAAADCAAAAAAAAAAAAAADCAACAQQAAAAAAAADCAACAQQAAAAAAAEDCAAAAAAAAAAAAAEDCAAAAAAAAgEEAAADCAAAAAAAAgEEAAEDCAACAQQAAgEEAAEDCAACAQQAAgEEAAADCAACAQQAAgEEAAADCAACAQQAAgEEAAEDCAACAQQAAAAAAAEDCAACAQQAAAAAAAADCAACAQQAAAAAAAADCAAAAAAAAAAAAAADCAAAAAAAAgEEAAADCAACAQQAAgEEAAADC/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lrl1f"]
+points = PackedVector3Array(63.5, 0, 64, 63.5, -32, 64, -64, 0, 64, -64, -32, 64, 63.5, 0, -64, 63.5, -32, -64, -64, 0, -64, -64, -32, -64)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p25kq"]
+points = PackedVector3Array(-64, 110, 128, -64, -32, 128, -71.5, 110, 128, -71.5, -32, 128, -64, 110, -176, -64, -32, -176, -71.5, 110, -176, -71.5, -32, -176)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6783s"]
+points = PackedVector3Array(-32, 10, -16, -32, 0, -16, -64, 10, -16, -64, 0, -16, -32, 10, -64, -32, 0, -64, -64, 10, -64, -64, 0, -64)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_li3mx"]
+points = PackedVector3Array(63.5, 32, -64, 63.5, -13.5, -64, -64, 32, -64, -64, -13.5, -64, 63.5, 32, -80, 63.5, -13.5, -80, -64, 32, -80, -64, -13.5, -80)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_k11of"]
+points = PackedVector3Array(-17.5, 5.5, -7.5, -17.5, 5, -7.5, -32, 5.5, -7.5, -32, 5, -7.5, -17.5, 5.5, -25.5, -17.5, 5, -25.5, -32, 5.5, -25.5, -32, 5, -25.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fcf0m"]
+points = PackedVector3Array(-16, 0, -60, -32, 10, -60, -32, 0, -60, -16, 0, -64, -32, 10, -64, -32, 0, -64)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_740qv"]
+points = PackedVector3Array(-20.5, 0, -43.5, -32, 9.999999, -43.5, -32, 0, -43.5, -20.5, 0, -47.5, -32, 9.999999, -47.5, -32, 0, -47.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hhy7p"]
+points = PackedVector3Array(-32.5, 3, -8.5, -32.5, 2.5, -8.5, -50.5, 3, -8.5, -50.5, 2.5, -8.5, -32.5, 3, -16.5, -32.5, 2.5, -16.5, -50.5, 3, -16.5, -50.5, 2.5, -16.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pwp03"]
+points = PackedVector3Array(-50.5, 2, -8.5, -50.5, 1.5, -8.5, -64, 2, -8.5, -64, 1.5, -8.5, -50.5, 2, -17.5, -50.5, 1.5, -17.5, -64, 2, -17.5, -64, 1.5, -17.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ad6sx"]
+points = PackedVector3Array(16, 16, -32, 16, 0, -32, 0, 16, -32, 0, 0, -32, 16, 16, -48, 16, 0, -48, 0, 16, -48, 0, 0, -48)
+
+[node name="TestLevelTwo" type="Node3D" unique_id=2038518312]
+
+[node name="Player" parent="." unique_id=1157179926 instance=ExtResource("1_pnk82")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.217064, 1.6773872, 5.60435)
+collision_layer = 3
+collision_mask = 3
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=462857071]
+transform = Transform3D(-0.8407871, 0.541366, 0, -0.541366, -0.8407871, 0, 0, 0, 1, -62.59576, 86.01305, 0)
+light_energy = 3.337
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=812005426]
+environment = SubResource("Environment_ttpud")
+
+[node name="FuncGodotMap" type="Node3D" parent="." unique_id=588173909]
+script = ExtResource("2_8j1uh")
+local_map_file = "uid://bvxb4gn7m1vgs"
+map_settings = ExtResource("3_lrl1f")
+metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
+
+[node name="entity_0_worldspawn" type="StaticBody3D" parent="FuncGodotMap" unique_id=169753789]
+collision_mask = 0
+
+[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=902206901]
+mesh = SubResource("ArrayMesh_8j1uh")
+
+[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=492691207]
+shape = SubResource("ConvexPolygonShape3D_lrl1f")
+
+[node name="entity_0_brush_1_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=406694935]
+shape = SubResource("ConvexPolygonShape3D_p25kq")
+
+[node name="entity_0_brush_2_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=373950582]
+shape = SubResource("ConvexPolygonShape3D_6783s")
+
+[node name="entity_0_brush_3_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1665963057]
+shape = SubResource("ConvexPolygonShape3D_li3mx")
+
+[node name="entity_0_brush_4_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=2014056221]
+shape = SubResource("ConvexPolygonShape3D_k11of")
+
+[node name="entity_0_brush_5_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1869862561]
+shape = SubResource("ConvexPolygonShape3D_fcf0m")
+
+[node name="entity_0_brush_6_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=756894120]
+shape = SubResource("ConvexPolygonShape3D_740qv")
+
+[node name="entity_0_brush_7_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=993018063]
+shape = SubResource("ConvexPolygonShape3D_hhy7p")
+
+[node name="entity_0_brush_8_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1931237808]
+shape = SubResource("ConvexPolygonShape3D_pwp03")
+
+[node name="entity_0_brush_9_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=129498901]
+shape = SubResource("ConvexPolygonShape3D_ad6sx")

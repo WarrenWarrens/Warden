@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://cnbexlyhawlty"
+path="res://.godot/imported/nt.1.map-56f25753cbc4f4c0ad118bd55e350c48.tres"
+
+[deps]
+
+source_file="res://Levels/autosave/nt.1.map"
+dest_files=["res://.godot/imported/nt.1.map-56f25753cbc4f4c0ad118bd55e350c48.tres"]
+
+[params]
+

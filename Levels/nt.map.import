@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://bvxb4gn7m1vgs"
+path="res://.godot/imported/nt.map-2def9dd9b90859c08569e9cb93cb0127.tres"
+
+[deps]
+
+source_file="res://Levels/nt.map"
+dest_files=["res://.godot/imported/nt.map-2def9dd9b90859c08569e9cb93cb0127.tres"]
+
+[params]
+
