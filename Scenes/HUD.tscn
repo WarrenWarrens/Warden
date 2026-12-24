@@ -124,11 +124,13 @@ text = "0"
 script = ExtResource("4_s3jbq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=606596044]
+visible = false
 position = Vector2(1000.00006, 14)
 scale = Vector2(0.2265625, 0.2265625)
 texture = ExtResource("5_c3eba")
 
 [node name="Label2" type="Label" parent="." unique_id=1397319444]
+visible = false
 offset_left = 972.0
 offset_top = 37.0
 offset_right = 1139.0

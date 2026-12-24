@@ -245,13 +245,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = 126.0
-offset_bottom = 126.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+metadata/_edit_use_anchors_ = true
 
 [node name="GunSprite" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=114979047]
-position = Vector2(2, 88)
+position = Vector2(2, 450)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_walli")
 animation = &"Idle"

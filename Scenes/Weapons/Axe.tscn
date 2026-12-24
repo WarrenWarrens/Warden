@@ -84,7 +84,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="WeaponSprite" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=114979047]
-position = Vector2(-50, -6)
+position = Vector2(-50, 213.455)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_5ygq1")
 animation = &"Attack"

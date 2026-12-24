@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cxpj1wu8ip3mo"]
+[gd_scene format=3 uid="uid://ciobb6wf5gsc5"]
 
 [ext_resource type="Script" uid="uid://4t2l518038va" path="res://Scripts/Weapons/Melee.gd" id="1_867j4"]
 [ext_resource type="Texture2D" uid="uid://dkqtfjo6f58gj" path="res://Assets/Art/Fist/KNGFA0.png" id="2_867j4"]

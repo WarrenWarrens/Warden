@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var gun_sprite = $CanvasLayer/Control/GunSprite
 @onready var gun_rays =$GunRays.get_children()
-@onready var flash = preload("res://Scenes/MuzzleFlash.tscn")
+#@onready var flash = preload("res://Scenes/MuzzleFlash.tscn")
 
 var can_shoot = true
 var damage = 8
@@ -17,9 +17,9 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	PlayerStats.change_action(1)
 	
-func make_flash():
-	var f = flash.instantiate()
-	add_child(f)
+#func make_flash():
+	#var f = flash.instantiate()
+	#add_child(f)
 
 func _process(_delta: float) -> void:
 	can_shoot = PlayerStats.get_action()
@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 		else:
 			gun_sprite.play("Shoot2")
 			left = true
-		make_flash()
+		#make_flash()
 		PlayerInventory.change_pistol_ammo(-1)
 		can_shoot = false
 		
