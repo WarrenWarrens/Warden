@@ -16,6 +16,12 @@ var is_dodging: bool = false
 var dodge_timer: float = 0.0
 var dodge_direction: Vector3 = Vector3.ZERO
 
+# --- Aiming Variables ---
+var is_aiming: bool = false
+var aim_yaw_offset: float = 0.0
+const AIM_MAX_YAW: float = deg_to_rad(90.0) # 90° left + 90° right = 180° total
+const AIM_FOV: float = 65.0
+
 # --- Stamina & FOV ---
 var drain_rate: float = 20.0
 const STAMINA_DELAY: float = 1.5 
@@ -136,6 +142,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "up", "down")
+	
 	if is_hanging:
 		update_hand_states(ledge_normal)
 		
@@ -304,6 +311,24 @@ func _physics_process(delta: float) -> void:
 		return # Skip normal gravity and walking
 	# --- END LADDER OVERRIDE ---
 	
+	var current_weapon = weapons[current_weapon_index]
+	var can_aim = (
+		is_on_floor()
+		and not is_dodging
+		and not is_sliding
+		and current_weapon.get("is_gun") == true
+	)
+	var wants_aim = Input.is_action_pressed("aim") and can_aim
+
+	if wants_aim != is_aiming:
+		is_aiming = wants_aim
+		aim_yaw_offset = 0.0
+		if current_weapon.has_method("set_aiming"):
+			current_weapon.set_aiming(is_aiming)
+
+	if is_aiming:
+		input_dir = Vector2.ZERO
+		
 	is_wall_running = false
 	if not is_on_floor():
 		if is_on_wall() and Input.is_action_just_pressed("up") and not is_hanging and not is_on_ladder:
@@ -415,7 +440,7 @@ func _physics_process(delta: float) -> void:
 
 	var valid_dodge_dir = input_dir.x != 0 or input_dir.y > 0 
 	# Can't dodge while crouching OR prone
-	if Input.is_action_just_pressed("dodge") and not is_dodging and not is_crouching and not is_prone and valid_dodge_dir and PlayerStats.stamina >= DODGE_COST and is_on_floor():
+	if Input.is_action_just_pressed("dodge") and not is_aiming and not is_dodging and not is_crouching and not is_prone and valid_dodge_dir and PlayerStats.stamina >= DODGE_COST and is_on_floor():
 		is_dodging = true
 		dodge_timer = DODGE_DURATION
 		dodge_direction = direction 
@@ -430,7 +455,8 @@ func _physics_process(delta: float) -> void:
 
 	# --- 5. Dynamic FOV ---
 	var current_horiz_speed = Vector2(velocity.x, velocity.z).length()
-	var target_fov = SPRINT_FOV if (is_sprinting or is_sliding) else BASE_FOV
+	var target_fov = AIM_FOV if is_aiming else (SPRINT_FOV if (is_sprinting or is_sliding) else BASE_FOV)
+	#var target_fov = SPRINT_FOV if (is_sprinting or is_sliding) else BASE_FOV
 	camera.fov = lerp(camera.fov, target_fov, delta * FOV_TRANS_SPEED)
 	
 	if Input.is_action_just_pressed("dodge") and valid_dodge_dir and PlayerStats.stamina >= DODGE_COST:
@@ -496,7 +522,7 @@ func _physics_process(delta: float) -> void:
 		elif is_prone: current_speed = PRONE_SPEED
 		elif is_crouching: current_speed = CROUCH_SPEED
 		
-		if Input.is_action_just_pressed("jump") and is_on_floor() and not is_crouching and not is_prone and not is_dodging:
+		if Input.is_action_just_pressed("jump") and is_on_floor() and not is_crouching and not is_prone and not is_dodging and not is_aiming:
 			if is_on_floor():
 				velocity.y = JUMP_VELOCITY
 			elif is_wall_running:
@@ -518,21 +544,28 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	update_hud_stats()
-	
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var yaw_change = -event.relative.x * MOUSE_SENS
-		
+
 		# --- Camera Restriction During Pull-up ---
 		if is_hanging and pull_up_progress > 0.0:
-			# Preview what our rotation would be if we allowed the mouse movement
 			var future_basis = transform.basis.rotated(Vector3.UP, yaw_change)
 			var future_forward = -future_basis.z
-			
-			# If the turn pushes us beyond the 60-degree threshold, block the turn!
 			if future_forward.dot(ledge_normal) > -0.5:
-				yaw_change = 0.0 
-				
+				yaw_change = 0.0
+
+		# --- 180° Camera Restriction While Aiming ---
+		elif is_aiming:
+			var new_offset = clamp(aim_yaw_offset + yaw_change, -AIM_MAX_YAW, AIM_MAX_YAW)
+			yaw_change = new_offset - aim_yaw_offset
+			aim_yaw_offset = new_offset
+
+			var current_weapon = weapons[current_weapon_index]
+			if current_weapon.has_method("add_mouse_sway"):
+				current_weapon.add_mouse_sway(event.relative)
+
 		# Apply the horizontal turn
 		rotate_y(yaw_change)
 
@@ -542,11 +575,33 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 #func _unhandled_input(event: InputEvent) -> void:
 	#if event is InputEventMouseMotion:
+		#var yaw_change = -event.relative.x * MOUSE_SENS
+		#
+		## --- Camera Restriction During Pull-up ---
+		#if is_hanging and pull_up_progress > 0.0:
+			## Preview what our rotation would be if we allowed the mouse movement
+			#var future_basis = transform.basis.rotated(Vector3.UP, yaw_change)
+			#var future_forward = -future_basis.z
+			#
+			## If the turn pushes us beyond the 60-degree threshold, block the turn!
+			#if future_forward.dot(ledge_normal) > -0.5:
+				#yaw_change = 0.0 
+				#
+		## Apply the horizontal turn
+		#rotate_y(yaw_change)
+#
+		## Apply the vertical head look (pitch)
+		#head.rotate_x(-event.relative.y * MOUSE_SENS)
+		#head.rotation.x = clamp(head.rotation.x, -1.2, 1.2)
+		
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event is InputEventMouseMotion:
 		#rotate_y(-event.relative.x * MOUSE_SENS)
 		#head.rotate_x(-event.relative.y * MOUSE_SENS)
 		#head.rotation.x = clamp(head.rotation.x, -1.2, 1.2)
 
 func _process(_delta: float) -> void:
+	
 	if is_hanging or is_on_ladder:
 		
 		interact_ray.target_position.z = -8.0 # Long reach for leaping
@@ -627,7 +682,7 @@ func _process(_delta: float) -> void:
 					target.interact()
 					
 	# 3. Weapon Switching Logic
-	if Input.is_action_just_pressed("switch_weapon") and not is_hanging and not is_on_ladder:
+	if Input.is_action_just_pressed("switch_weapon") and not is_hanging and not is_on_ladder and not is_aiming:
 		current_weapon_index = (current_weapon_index + 1) % weapons.size()
 		equip_weapon(current_weapon_index)
 
@@ -794,6 +849,8 @@ func update_hud_stats() -> void:
 		current_state = "Prone"
 	elif PlayerStats.get_stealth():
 		current_state = "Crouched"
+	elif is_aiming: 
+		current_state = "Aiming"
 	elif Input.is_action_pressed("sprint") and current_speed > WALK_SPEED:
 		# Only say sprinting if they are actually moving fast enough
 		current_state = "Sprinting" 
