@@ -143,13 +143,12 @@ func get_stealth():
 func change_prone():
 	is_prone = !is_prone
 	if is_prone:
-		is_stealth = false # Cancel crouch if we go prone
+		is_stealth = false
 
-# Update your existing change_stealth function to match this:
 func change_stealth():
 	is_stealth = !is_stealth
 	if is_stealth:
-		is_prone = false # Cancel prone if we crouch
+		is_prone = false
 
 func get_prone():
 	return is_prone
@@ -158,18 +157,14 @@ func get_dom_hand():
 	return right_hand_dom
 
 func _process(delta: float) -> void:
-	# 1. Regular Stamina Regen
 	if stamina_delay_timer > 0:
 		stamina_delay_timer -= delta
-		current_stamina_regen = 0.0 # Reset the gradual ramp-up
+		current_stamina_regen = 0.0 
 	elif stamina < max_stamina:
-		# 1.5x multiplier if crouching/stealth
 		var stealth_mult = 1.5 if is_stealth else 1.0 
-		# Lerp creates a smooth acceleration curve
 		current_stamina_regen = lerp(current_stamina_regen, stamina_regen * stealth_mult, delta * 2.0)
 		change_stamina(current_stamina_regen * delta)
 
-	# 2. Battle Stamina Regen
 	if b_stamina_delay_timer > 0:
 		b_stamina_delay_timer -= delta
 		current_b_stamina_regen = 0.0

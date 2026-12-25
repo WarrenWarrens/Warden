@@ -2,7 +2,6 @@
 extends Node3D
 
 @onready var weapon_sprite = $CanvasLayer/Control/KickSprite
-# Since kicking doesn't use gun rays, you can remove that variable if you don't need it
 
 var can_attack = true
 

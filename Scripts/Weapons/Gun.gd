@@ -11,19 +11,19 @@ var is_aiming: bool = false
 var is_firing: bool = false
 
 var base_pos: Vector2
-const LOWERED_Y_OFFSET: float = 140.0  # How far down the gun rests when not aiming
+const LOWERED_Y_OFFSET: float = 140.0  
 const AIM_RAISE_SPEED: float = 12.0
 
 var sway_target: Vector2 = Vector2.ZERO
 var sway_pos: Vector2 = Vector2.ZERO
 var sway_vel: Vector2 = Vector2.ZERO
 
-const SWAY_SENSITIVITY: float = 0.6    # How strongly the sprite follows mouse movement
+const SWAY_SENSITIVITY: float = 0.6   
 const SWAY_MAX_OFFSET: Vector2 = Vector2(90.0, 55.0)
-const SWAY_RETURN_SPEED: float = 6.0   # How quickly the target recenters when mouse stops
-const SPRING_STIFFNESS: float = 300.0  # Higher = snappier jiggle
-const SPRING_DAMPING: float = 30.0     # Lower = more wobble/overshoot
-const TILT_AMOUNT: float = 0.0018      # Slight sprite roll when swinging left/right
+const SWAY_RETURN_SPEED: float = 6.0   
+const SPRING_STIFFNESS: float = 300.0  
+const SPRING_DAMPING: float = 30.0    
+const TILT_AMOUNT: float = 0.0018      
 
 var wobble_time: float = 0.0
 const WOBBLE_AMP: Vector2 = Vector2(3.5, 2.5)

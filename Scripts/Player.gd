@@ -8,6 +8,7 @@ const MOUSE_SENS: float = 0.002
 const PRONE_SPEED: float = 1.5
 const JUMP_VELOCITY: float = 6.0
 var is_in_air: bool = false
+
 # --- Dodge Variables ---
 const DODGE_SPEED: float = 25.0
 const DODGE_DURATION: float = 0.2 
@@ -16,10 +17,17 @@ var is_dodging: bool = false
 var dodge_timer: float = 0.0
 var dodge_direction: Vector3 = Vector3.ZERO
 
+# --- Lean Variables ---
+const LEAN_OFFSET: float = 0.6            
+const LEAN_Y_DROP: float = 0.12          
+const LEAN_TILT: float = deg_to_rad(12.0) 
+const LEAN_SPEED: float = 10.0
+const LEAN_MARGIN: float = 0.25           
+
 # --- Aiming Variables ---
 var is_aiming: bool = false
 var aim_yaw_offset: float = 0.0
-const AIM_MAX_YAW: float = deg_to_rad(90.0) # 90° left + 90° right = 180° total
+const AIM_MAX_YAW: float = deg_to_rad(90.0) 
 const AIM_FOV: float = 65.0
 
 # --- Stamina & FOV ---
@@ -28,12 +36,10 @@ const STAMINA_DELAY: float = 1.5
 const BASE_FOV: float = 75.0
 const SPRINT_FOV: float = 90.0
 const FOV_TRANS_SPEED: float = 8.0
+
 # --- Camera Dynamics ---
-# Strafe Tilt
 const TILT_AMOUNT: float = 0.03
 const TILT_SPEED: float = 6.0
-
-# Head Bobbing
 const BOB_FREQ: float = 2.4
 const BOB_AMP: float = 0.06
 var t_bob: float = 0.0
@@ -71,7 +77,6 @@ var original_shape_y: float
 var original_head_y: float
 var cursor_locked = true
 
-#Hanging Variables
 var is_hanging: bool = false
 var ledge_axis: Vector3 = Vector3.ZERO
 const HANG_SPEED: float = 3.0
@@ -100,7 +105,6 @@ const SIT_UP_SPEED: float = 1.5
 
 var ledge_can_climb: bool = false
 
-#Ladder
 var is_on_ladder: bool = false
 var ladder_normal: Vector3 = Vector3.ZERO
 const LADDER_SPEED: float = 4.0
@@ -110,7 +114,7 @@ var current_climb_target: Node3D = null
 
 var holding_left_hand: bool = true
 var holding_right_hand: bool = true
-const ONE_HAND_DRAIN_MULT: float = 1.75 # Drains 75% faster when using one hand!
+const ONE_HAND_DRAIN_MULT: float = 1.75 
 
 var is_wall_running: bool = false
 var wall_normal: Vector3 = Vector3.ZERO
@@ -121,7 +125,6 @@ const WALL_JUMP_PUSH: float = 8.0
 func _ready() -> void:
 	get_window().grab_focus()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	# Save our standing dimensions so we can lerp back to them
 	original_capsule_height = collision_shape.shape.height
 	original_shape_y = collision_shape.position.y
 	original_head_y = head.position.y
@@ -130,14 +133,11 @@ func _ready() -> void:
 	equip_weapon(current_weapon_index)
 	
 	camera.current = true
-	# --- Slope & Stair Snapping Settings ---
-	# Keeps the player from flying off ramps when going up/down
+	
 	floor_constant_speed = true 
-	# Prevents sliding down slopes when you let go of the keys
+	
 	floor_stop_on_slope = true
-	# The max angle the player can walk up (45 degrees is standard)
 	floor_max_angle = deg_to_rad(45.0)
-	# Casts a ray downwards to "snap" the player to the floor, preventing bounces on the way down
 	floor_snap_length = 0.5
 
 func _physics_process(delta: float) -> void:
@@ -198,7 +198,6 @@ func _physics_process(delta: float) -> void:
 			head.position.y = original_head_y
 			return
 			
-		# Lock all horizontal movement while doing a pull-up
 		if pull_up_progress > 0.0:
 			velocity = Vector3.ZERO
 		else:
@@ -209,7 +208,6 @@ func _physics_process(delta: float) -> void:
 				head.position.y = original_head_y
 				return
 			
-			#var input_dir := Input.get_vector("left", "right", "up", "down")
 			if not holding_left_hand or not holding_right_hand:
 				input_dir.x = 0.0 
 			
@@ -219,40 +217,29 @@ func _physics_process(delta: float) -> void:
 				
 			var move_dir = ledge_axis * (input_dir.x * alignment)
 			
-			# --- Bulletproof Edge Block Check ---
 			if move_dir.length() > 0:
-				# FIX: Shoot from slightly lower down (0.25) so it doesn't skim the top lip
 				var chest_position = global_position + Vector3(0, original_capsule_height * 0.33, 0)
 				var future_chest_pos = chest_position + (move_dir * 0.80)
 				
 				var space_state = get_world_3d().direct_space_state
 				
-				# FIX: Extended ray length to 1.0 to easily cover the new gap
 				var query = PhysicsRayQueryParameters3D.create(future_chest_pos, future_chest_pos - ledge_normal * 1.0)
-				# FIX: Tell the ray to completely ignore the player's collision box
 				query.exclude = [self.get_rid()]
 				
 				var result = space_state.intersect_ray(query)
 				
 				if result.is_empty():
 					move_dir = Vector3.ZERO
-				#if result.is_empty() or not result.collider.is_in_group("ledge"):
-					#move_dir = Vector3.ZERO
-				#if result.is_empty() or not result.collider.has_method("get_ledge_axis"):
-					#move_dir = Vector3.ZERO
-					
-				# If the ray misses the wall entirely, block the movement input!
-				#if result.is_empty() or result.collider != current_climb_target:
-					#move_dir = Vector3.ZERO
+				
 					
 			velocity = move_dir * HANG_SPEED
 			
 		move_and_slide()
-		update_hud_stats() # <--- Add this right here!
+		update_hud_stats() 
 		return
+		
 	# --- LADDER STATE OVERRIDE ---
 	if is_on_ladder:
-		# Check if we want to fast-slide down
 		update_hand_states(ladder_normal)
 		var current_ladder_drain = LADDER_DRAIN_RATE
 		
@@ -260,11 +247,9 @@ func _physics_process(delta: float) -> void:
 			current_ladder_drain *= ONE_HAND_DRAIN_MULT
 		
 		if Input.is_action_pressed("sprint"):
-			# Move straight down at double speed with ZERO stamina drain
 			velocity = Vector3.DOWN * (LADDER_SPEED * 2.0)
 			move_and_slide()
 			
-			# Automatically let go if we hit the floor while sliding!
 			if is_on_floor():
 				stop_ladder()
 				
@@ -282,34 +267,25 @@ func _physics_process(delta: float) -> void:
 		
 
 		
-		# Drop if out of stamina or pressing crouch
 		if PlayerStats.stamina <= 0 or Input.is_action_just_pressed("crouch"):
 			stop_ladder()
 			return
 			
-		#var input_dir := Input.get_vector("left", "right", "up", "down")
-		
-		# Move Left/Right locally, and Up/Down globally
-		# (Input 'up' returns -y, so multiplying by -1 makes W go UP)
-		
 		var move_dir = (transform.basis.x * input_dir.x) + (Vector3.UP * -input_dir.y)
 		
 		velocity = move_dir * LADDER_SPEED
 		move_and_slide()
 		
 		# --- Auto-Vault Check (Code-based RayCast) ---
-		if velocity.y > 0: # Only check if we are moving UP
+		if velocity.y > 0: 
 			var space_state = get_world_3d().direct_space_state
-			# Shoot an invisible laser from our chest, straight forward into the ladder
 			var query = PhysicsRayQueryParameters3D.create(global_position, global_position - ladder_normal * 0.8)
 			var result = space_state.intersect_ray(query)
 			
-			# If the laser hits nothing, our chest has cleared the top of the ladder!
 			if result.is_empty():
 				vault_over_obstacle()
 				
-		return # Skip normal gravity and walking
-	# --- END LADDER OVERRIDE ---
+		return 
 	
 	var current_weapon = weapons[current_weapon_index]
 	var can_aim = (
@@ -347,12 +323,9 @@ func _physics_process(delta: float) -> void:
 		if not is_wall_running:
 			velocity += get_gravity() * delta
 
-	#var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	#var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	var is_moving = direction.length() > 0
 	
-	# 1. Determine if we are actively holding sprint (Can't sprint if crouched or prone)
 	var is_sprinting = false
 	if Input.is_action_pressed("sprint") and is_moving and not PlayerStats.get_stealth() and not PlayerStats.get_prone() and PlayerStats.stamina > 0 and is_on_floor():
 		is_sprinting = true
@@ -377,39 +350,14 @@ func _physics_process(delta: float) -> void:
 				PlayerStats.change_stealth()
 				if is_sprinting and is_on_floor():
 					is_sliding = true
-	## --- 2. Crouch, Prone & Slide Trigger Logic ---
-	#if Input.is_action_just_pressed("prone"):
-		#if PlayerStats.get_prone():
-			## Trying to stand up from prone
-			#if not ceiling_check.is_colliding():
-				#PlayerStats.change_prone()
-		#else:
-			## Going into prone (Belly flop!)
-			#PlayerStats.change_prone()
-			#is_sliding = false 
-#
-	#if Input.is_action_just_pressed("crouch"):
-		#if PlayerStats.get_stealth():
-			## Trying to stand up
-			#if not ceiling_check.is_colliding():
-				#PlayerStats.change_stealth()
-				#is_sliding = false 
-		#elif PlayerStats.get_prone():
-			## Trying to rise from Prone to Crouch
-			#if not ceiling_check.is_colliding():
-				#PlayerStats.change_stealth()
-		#else:
-			## Trying to crouch from standing
-			#PlayerStats.change_stealth()
-			#if is_sprinting and is_on_floor():
-				#is_sliding = true
+	
 
 	var is_crouching = PlayerStats.get_stealth()
 	var is_prone = PlayerStats.get_prone()
 	
 	var standing_height = original_capsule_height
-	var crouch_height = (standing_height * 0.50) -0.2 # 50% height (5 blocks)
-	var prone_height = (standing_height * 0.30) -0.2 # 30% height (3 blocks)
+	var crouch_height = (standing_height * 0.50) -0.2 
+	var prone_height = (standing_height * 0.30) -0.2 
 
 	var target_height = standing_height
 	var shape_y_offset = 0.0
@@ -418,28 +366,33 @@ func _physics_process(delta: float) -> void:
 	if is_prone:
 		target_height = prone_height
 		shape_y_offset = (standing_height - prone_height) / 2.0
-		head_y_offset = standing_height - prone_height # Camera moves the full distance!
+		head_y_offset = standing_height - prone_height
 	elif is_crouching:
 		target_height = crouch_height
 		shape_y_offset = (standing_height - crouch_height) / 2.0
-		head_y_offset = standing_height - crouch_height # Camera moves the full distance!
+		head_y_offset = standing_height - crouch_height 
 		
 	var target_shape_y = original_shape_y - shape_y_offset
 	var target_head_y = original_head_y - head_y_offset
 	
+	var can_lean = not is_wall_running and not is_sliding and not is_dodging
+	var lean_input = Input.get_axis("lean_left", "lean_right") if can_lean else 0.0
+	var target_lean_x = _get_safe_lean_x(lean_input, target_head_y)
+	
+	head.position.x = lerp(head.position.x, target_lean_x, delta * LEAN_SPEED)
+	var lean_ratio = abs(head.position.x) / LEAN_OFFSET
+	target_head_y -= lean_ratio * LEAN_Y_DROP
+	
 	collision_shape.shape.height = lerp(collision_shape.shape.height, target_height, delta * 15.0)
 	collision_shape.position.y = lerp(collision_shape.position.y, target_shape_y, delta * 15.0)
 	head.position.y = lerp(head.position.y, target_head_y, delta * 15.0)
-	# --- Capsule Height Lerping ---
 
-	# --- 3. Dodge Logic ---
 	if is_dodging:
 		dodge_timer -= delta
 		if dodge_timer <= 0:
 			is_dodging = false
 
 	var valid_dodge_dir = input_dir.x != 0 or input_dir.y > 0 
-	# Can't dodge while crouching OR prone
 	if Input.is_action_just_pressed("dodge") and not is_aiming and not is_dodging and not is_crouching and not is_prone and valid_dodge_dir and PlayerStats.stamina >= DODGE_COST and is_on_floor():
 		is_dodging = true
 		dodge_timer = DODGE_DURATION
@@ -447,51 +400,46 @@ func _physics_process(delta: float) -> void:
 		PlayerStats.change_stamina(-DODGE_COST)
 		PlayerStats.stamina_delay_timer = STAMINA_DELAY 
 
-	# --- 4. Sprint & Stamina Drain ---
 	if not is_dodging and not is_sliding:
 		if is_sprinting:
 			PlayerStats.change_stamina(-drain_rate * delta)
 			PlayerStats.stamina_delay_timer = STAMINA_DELAY 
 
-	# --- 5. Dynamic FOV ---
 	var current_horiz_speed = Vector2(velocity.x, velocity.z).length()
 	var target_fov = AIM_FOV if is_aiming else (SPRINT_FOV if (is_sprinting or is_sliding) else BASE_FOV)
-	#var target_fov = SPRINT_FOV if (is_sprinting or is_sliding) else BASE_FOV
 	camera.fov = lerp(camera.fov, target_fov, delta * FOV_TRANS_SPEED)
 	
 	if Input.is_action_just_pressed("dodge") and valid_dodge_dir and PlayerStats.stamina >= DODGE_COST:
-		fov_punch = 10.0 # Bumps the camera out instantly
+		fov_punch = 10.0
 
 	target_fov += fov_punch
-	fov_punch = lerp(fov_punch, 0.0, delta * 5.0) # Quickly fade the punch away
+	fov_punch = lerp(fov_punch, 0.0, delta * 5.0) 
 	camera.fov = lerp(camera.fov, target_fov, delta * FOV_TRANS_SPEED)
 	
 	var target_tilt = 0.0
-	
+
 	if is_wall_running:
 		var right_dot = transform.basis.x.dot(wall_normal)
-		if right_dot > 0:
-			target_tilt = 0.25
-		else:
-			target_tilt = -0.25
+		target_tilt = 0.25 if right_dot > 0 else -0.25
 	elif not is_hanging and not is_on_ladder:
 		target_tilt = input_dir.x * -TILT_AMOUNT
+		target_tilt += (head.position.x / LEAN_OFFSET) * -LEAN_TILT
+	
+	camera.rotation.z = lerp(camera.rotation.z, target_tilt, delta * TILT_SPEED)
+
 		
 	if not is_hanging and not is_on_ladder:
 		target_tilt = input_dir.x * -TILT_AMOUNT
-	camera.rotation.z = lerp(camera.rotation.z, target_tilt, delta * TILT_SPEED)
+		
 	
 	if is_on_floor() and current_horiz_speed > 1.0 and not is_sliding:
 		t_bob += delta * current_horiz_speed
 	else:
-		# Smoothly return to center when stopping or in the air
 		t_bob = 0.0
 		
 	var target_camera_pos = _calculate_headbob(t_bob)
-	# Lerp the transform origin so it smoothly transitions in and out of the bob
 	camera.transform.origin = camera.transform.origin.lerp(target_camera_pos, delta * 10.0)
 		
-	# --- 6. Apply Movement Speed ---
 	if is_dodging:
 		velocity.x = dodge_direction.x * DODGE_SPEED
 		velocity.z = dodge_direction.z * DODGE_SPEED
@@ -516,7 +464,6 @@ func _physics_process(delta: float) -> void:
 			is_sliding = false
 			
 	else:
-		# Determine speed based on our current state hierarchy
 		var current_speed = WALK_SPEED
 		if is_sprinting: current_speed = SPRINT_SPEED
 		elif is_prone: current_speed = PRONE_SPEED
@@ -549,14 +496,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		var yaw_change = -event.relative.x * MOUSE_SENS
 
-		# --- Camera Restriction During Pull-up ---
 		if is_hanging and pull_up_progress > 0.0:
 			var future_basis = transform.basis.rotated(Vector3.UP, yaw_change)
 			var future_forward = -future_basis.z
 			if future_forward.dot(ledge_normal) > -0.5:
 				yaw_change = 0.0
 
-		# --- 180° Camera Restriction While Aiming ---
 		elif is_aiming:
 			var new_offset = clamp(aim_yaw_offset + yaw_change, -AIM_MAX_YAW, AIM_MAX_YAW)
 			yaw_change = new_offset - aim_yaw_offset
@@ -566,58 +511,27 @@ func _unhandled_input(event: InputEvent) -> void:
 			if current_weapon.has_method("add_mouse_sway"):
 				current_weapon.add_mouse_sway(event.relative)
 
-		# Apply the horizontal turn
 		rotate_y(yaw_change)
 
-		# Apply the vertical head look (pitch)
 		head.rotate_x(-event.relative.y * MOUSE_SENS)
 		head.rotation.x = clamp(head.rotation.x, -1.2, 1.2)
 		
-#func _unhandled_input(event: InputEvent) -> void:
-	#if event is InputEventMouseMotion:
-		#var yaw_change = -event.relative.x * MOUSE_SENS
-		#
-		## --- Camera Restriction During Pull-up ---
-		#if is_hanging and pull_up_progress > 0.0:
-			## Preview what our rotation would be if we allowed the mouse movement
-			#var future_basis = transform.basis.rotated(Vector3.UP, yaw_change)
-			#var future_forward = -future_basis.z
-			#
-			## If the turn pushes us beyond the 60-degree threshold, block the turn!
-			#if future_forward.dot(ledge_normal) > -0.5:
-				#yaw_change = 0.0 
-				#
-		## Apply the horizontal turn
-		#rotate_y(yaw_change)
-#
-		## Apply the vertical head look (pitch)
-		#head.rotate_x(-event.relative.y * MOUSE_SENS)
-		#head.rotation.x = clamp(head.rotation.x, -1.2, 1.2)
-		
-#func _unhandled_input(event: InputEvent) -> void:
-	#if event is InputEventMouseMotion:
-		#rotate_y(-event.relative.x * MOUSE_SENS)
-		#head.rotate_x(-event.relative.y * MOUSE_SENS)
-		#head.rotation.x = clamp(head.rotation.x, -1.2, 1.2)
 
 func _process(_delta: float) -> void:
 	
 	if is_hanging or is_on_ladder:
 		
-		interact_ray.target_position.z = -8.0 # Long reach for leaping
+		interact_ray.target_position.z = -8.0 
 	else:
-		interact_ray.target_position.z = -4.0 # Standard reach for ground interaction
-	# 1. Default state: hide the prompt
+		interact_ray.target_position.z = -4.0 
 	interact_prompt.visible = false
 	
-	# 2. Raycast Interaction Logic
-	# 2. ShapeCast Interaction Logic
+	
 	
 	if interact_ray.is_colliding():
 		var target = interact_ray.get_collider()
 		
 		if target != null:
-			# Grab the normal and point immediately for filtering
 			var hit_point = interact_ray.get_collision_point()
 			var hit_normal = interact_ray.get_collision_normal()
 			
@@ -628,16 +542,10 @@ func _process(_delta: float) -> void:
 				
 			var is_vertical_face = abs(hit_normal.y) < 0.05
 			
-			# --- FACE FILTERING MATH ---
-			# 1. Is the face completely vertical? (Rejects tops and bottoms)
 			var player_forward = -camera.global_transform.basis.z
 			var is_facing_surface = hit_normal.dot(player_forward) < 0.5
-			# 2. Is the player generally looking AT the face? (Rejects side-glancing)
 			
-			# ---------------------------
 
-			# --- Ledge Logic ---
-			# Added our two new face filtering checks here!
 			if target.has_method("get_ledge_axis") and is_vertical_face and is_facing_surface:
 				var is_traversing = is_hanging or is_on_ladder
 				
@@ -655,8 +563,6 @@ func _process(_delta: float) -> void:
 					else:
 						start_hanging(target, target.get_ledge_axis(), hit_point, hit_normal, target.get_can_climb())
 						
-			# --- Ladder Logic ---
-			# Ladders also benefit from the face filtering checks!
 			elif target.has_method("get_is_ladder") and is_vertical_face and is_facing_surface:
 				var is_traversing = is_hanging or is_on_ladder
 				
@@ -674,21 +580,20 @@ func _process(_delta: float) -> void:
 					else:
 						start_ladder(target, hit_normal, hit_point)
 
-			# --- Door / Object Logic ---
 			elif target.has_method("interact") and not is_hanging and not is_on_ladder:
 				interact_prompt.text = "[E] " + target.prompt_message
 				interact_prompt.visible = true
 				if Input.is_action_just_pressed("interact"):
 					target.interact()
 					
-	# 3. Weapon Switching Logic
 	if Input.is_action_just_pressed("switch_weapon") and not is_hanging and not is_on_ladder and not is_aiming:
 		current_weapon_index = (current_weapon_index + 1) % weapons.size()
 		equip_weapon(current_weapon_index)
 
 func start_hanging(target: Node3D, axis: Vector3, hit_point: Vector3, hit_normal: Vector3, can_climb_flag: bool) -> void:
 	is_hanging = true
-	current_climb_target = target # Save the target!
+	current_climb_target = target
+	head.position.x = 0.0
 
 	var auto_axis = Vector3.UP.cross(hit_normal)
 	if auto_axis.length() < 0.01:
@@ -701,7 +606,7 @@ func start_hanging(target: Node3D, axis: Vector3, hit_point: Vector3, hit_normal
 	
 	pull_up_progress = 0.0 
 	velocity = Vector3.ZERO
-	pull_up_released = false # <--- Add this! Forces them to let go first
+	pull_up_released = false
 	
 	PlayerStats.change_action(0)
 	
@@ -710,8 +615,6 @@ func start_hanging(target: Node3D, axis: Vector3, hit_point: Vector3, hit_normal
 	is_sliding = false
 	is_dodging = false
 	
-	# --- TOP LIP SNAPPING ---
-	# Shoot a ray down from slightly inside the wall, starting high above the player
 	var space_state = get_world_3d().direct_space_state
 	var lip_check_start = hit_point - (hit_normal * 0.1)
 	lip_check_start.y = hit_point.y + 1.2
@@ -721,7 +624,7 @@ func start_hanging(target: Node3D, axis: Vector3, hit_point: Vector3, hit_normal
 	
 	var final_hang_y = hit_point.y
 	if not result.is_empty():
-		final_hang_y = result.position.y # We found the exact top of the box!
+		final_hang_y = result.position.y 
 	
 	global_position = Vector3(hit_point.x, final_hang_y, hit_point.z) + (hit_normal * 0.6) - Vector3(0, original_capsule_height * 0.85, 0)
 
@@ -795,9 +698,10 @@ func vault_over_obstacle() -> void:
 func start_ladder(target: Node3D, hit_normal: Vector3, hit_point: Vector3) -> void:
 	
 	is_on_ladder = true
-	current_climb_target = target # Save the target!
+	current_climb_target = target 
 	ladder_normal = hit_normal
 	pull_up_progress = 0.0
+	head.position.x = 0.0
 	velocity = Vector3.ZERO
 	PlayerStats.change_action(0) 
 	
@@ -806,17 +710,13 @@ func start_ladder(target: Node3D, hit_normal: Vector3, hit_point: Vector3) -> vo
 	is_sliding = false
 	is_dodging = false
 
-	# Teleport to the ladder so mid-air leaps connect perfectly!
-	# (Using a slightly different offset than ledges so the player centers on the rungs)
 	global_position = hit_point + (hit_normal * 0.6) - Vector3(0, original_capsule_height * 0.75, 0)
 
 	var look_target = global_position - ladder_normal
 	look_target.y = global_position.y
 	look_at(look_target, Vector3.UP)
 	head.rotation.x = 0
-	hide_current_weapon() # <--- Add this at the end of the function!
-
-	
+	hide_current_weapon()
 
 
 func stop_ladder() -> void:
@@ -828,13 +728,10 @@ func stop_ladder() -> void:
 	equip_weapon(current_weapon_index)
 
 func update_hud_stats() -> void:
-	# 1. Calculate horizontal speed (ignoring gravity/falling speed)
 	var current_speed = Vector2(velocity.x, velocity.z).length()
 	
-	# Format the string so it only shows 1 decimal place (e.g., "14.0")
 	speed_label.text = "Speed: %.1f" % current_speed
 	
-	# 2. Determine the current state based on your hierarchy
 	var current_state = "Standing"
 	
 	if is_hanging:
@@ -852,7 +749,6 @@ func update_hud_stats() -> void:
 	elif is_aiming: 
 		current_state = "Aiming"
 	elif Input.is_action_pressed("sprint") and current_speed > WALK_SPEED:
-		# Only say sprinting if they are actually moving fast enough
 		current_state = "Sprinting" 
 	if is_hanging or is_on_ladder:
 		if not holding_right_hand:
@@ -868,26 +764,38 @@ func update_hand_states(wall_normal: Vector3) -> void:
 	var look_dot = (-transform.basis.z).dot(wall_normal)
 	var right_dot = transform.basis.x.dot(wall_normal)
 	
-	# -1.0 means looking dead at the wall. 
-	# > -0.5 means looking more than 60 degrees away (over a shoulder).
 	if look_dot > -0.5:
 		if right_dot > 0:
-			# Looking right (over right shoulder) -> right hand lets go, left holds!
 			holding_left_hand = true
 			holding_right_hand = false
 		else:
-			# Looking left (over left shoulder) -> left hand lets go, right holds!
 			holding_left_hand = false
 			holding_right_hand = true
 	else:
-		# Looking generally forward -> both hands on the wall
 		holding_left_hand = true
 		holding_right_hand = true
 
 func _calculate_headbob(time: float) -> Vector3:
 	var bob_pos = Vector3.ZERO
-	# Up and down movement
 	bob_pos.y = sin(time * BOB_FREQ) * BOB_AMP
-	# Left and right sway (half frequency for the figure-eight shape)
 	bob_pos.x = cos(time * BOB_FREQ / 2.0) * BOB_AMP
 	return bob_pos
+	
+func _get_safe_lean_x(lean_input: float, base_head_y: float) -> float:
+	if lean_input == 0.0:
+		return 0.0
+
+	var desired_x = lean_input * LEAN_OFFSET
+	var origin = to_global(Vector3(0.0, base_head_y, 0.0))
+	var target = to_global(Vector3(desired_x, base_head_y, 0.0))
+
+	var query = PhysicsRayQueryParameters3D.create(origin, target)
+	query.exclude = [self.get_rid()]
+	var result = get_world_3d().direct_space_state.intersect_ray(query)
+
+	if result.is_empty():
+		return desired_x
+
+	var hit_dist = origin.distance_to(result.position)
+	var safe_dist = max(0.0, hit_dist - LEAN_MARGIN)
+	return sign(lean_input) * safe_dist
