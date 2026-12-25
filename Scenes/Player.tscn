@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://dvewtmm6d837k" path="res://Scenes/HUD.tscn" id="4_dewec"]
 [ext_resource type="PackedScene" uid="uid://bqmqhk1fsyhsm" path="res://Scenes/Weapons/Pistol.tscn" id="4_nn08x"]
 [ext_resource type="PackedScene" uid="uid://b0iuaegeuhgbn" path="res://Scenes/PauseMenu.tscn" id="5_5ixxa"]
+[ext_resource type="Script" uid="uid://8bmotilhhsdq" path="res://Scripts/Player/States/PlayerStateMachine.gd" id="9_glx4g"]
+[ext_resource type="Script" uid="uid://wkso8w5dhqxb" path="res://Scenes/GroundState.gd" id="10_miouo"]
+[ext_resource type="Script" uid="uid://cm11nmb4y8lfr" path="res://Scenes/HangState.gd" id="11_o3h8g"]
+[ext_resource type="Script" uid="uid://b6g443wa8sy3s" path="res://Scenes/LadderState.gd" id="12_1e7my"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ttpud"]
 radius = 0.6
@@ -44,3 +48,16 @@ target_position = Vector3(0, 4.8, 0)
 [node name="HUD" parent="." unique_id=2074623536 instance=ExtResource("4_dewec")]
 
 [node name="PauseMenu" parent="." unique_id=619445293 instance=ExtResource("5_5ixxa")]
+
+[node name="StateMachine" type="Node" parent="." unique_id=1066914389 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("9_glx4g")
+initial_state = NodePath("Ground")
+
+[node name="Ground" type="Node" parent="StateMachine" unique_id=1551088463]
+script = ExtResource("10_miouo")
+
+[node name="Hang" type="Node" parent="StateMachine" unique_id=885529383]
+script = ExtResource("11_o3h8g")
+
+[node name="Ladder" type="Node" parent="StateMachine" unique_id=1264337530]
+script = ExtResource("12_1e7my")
