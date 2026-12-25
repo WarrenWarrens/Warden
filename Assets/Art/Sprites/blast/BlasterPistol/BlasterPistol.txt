@@ -1,0 +1,23 @@
+Code: Inuyasha_989, ctlcdn, Captain Toenail
+GLDefs: lights.pk3, Captain Toenail
+Sounds: Unknown (wrw.wad)
+Sprites: Doom, SiN, Inuyasha_989, Don Tello Sr.
+Sprite Edit: Inuyasha_989, Don Tello Sr., Captain Toenail
+Idea Base: Inuyasha_989's Blaster Pistol from the Weapons Resource Wad.
+
+
+Name: Blaster Pistols
+Class: 2
+Type: Projectile
+Palette: Doom
+Summon: BlasterPickup, BlasterPistols
+Ammo Type: Cell
+Altfire: Yes
+Powered Mode: No
+Brightmaps: Yes
+Actor modification: No
+ACS: No
+
+Description:
+	Inuyasha_989's Blaster Pistol from the Weapons Resource Wad. Now with new 
+	graphics, effects, and the ability to dual-wield!

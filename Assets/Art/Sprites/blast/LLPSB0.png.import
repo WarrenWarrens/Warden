@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nc3at5e1v84w"
-path="res://.godot/imported/Shoot4.png-704becee4303d451f79a82c6a9319cc2.ctex"
+uid="uid://dmtr2ffd14sfg"
+path="res://.godot/imported/LLPSB0.png-55cac9787aa0017483657440062680f7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Art/sprites/Shoot4.png"
-dest_files=["res://.godot/imported/Shoot4.png-704becee4303d451f79a82c6a9319cc2.ctex"]
+source_file="res://Assets/Art/Sprites/blast/LLPSB0.png"
+dest_files=["res://.godot/imported/LLPSB0.png-55cac9787aa0017483657440062680f7.ctex"]
 
 [params]
 

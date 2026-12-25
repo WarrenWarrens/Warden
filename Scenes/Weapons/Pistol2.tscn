@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://dibn8i71uh5u3"]
+
+[ext_resource type="Script" uid="uid://cl1k5arsgig02" path="res://Scripts/Weapons/Gun.gd" id="1_4f27h"]
+[ext_resource type="Texture2D" uid="uid://drgoobpav7tll" path="res://Assets/Art/Sprites/mk23/MK23E0.png" id="2_onh25"]
+[ext_resource type="Texture2D" uid="uid://cigodc1mqfnw" path="res://Assets/Art/Sprites/mk23/MK2FA0.png" id="3_n3a8t"]
+[ext_resource type="Texture2D" uid="uid://dwwir2dcl7pjb" path="res://Assets/Art/Sprites/mk23/MK2RA0.png" id="4_83ff2"]
+[ext_resource type="Texture2D" uid="uid://fvro48t3q5nd" path="res://Assets/Art/Sprites/mk23/MK2RB0.png" id="5_d4kas"]
+[ext_resource type="Texture2D" uid="uid://eegbmx3wu8md" path="res://Assets/Art/Sprites/mk23/MK2RC0.png" id="6_un8w6"]
+[ext_resource type="Texture2D" uid="uid://dimm4k215vqnl" path="res://Assets/Art/Sprites/mk23/MK2RD0.png" id="7_hvy2m"]
+[ext_resource type="Texture2D" uid="uid://b8nv1b7sj0s3l" path="res://Assets/Art/Sprites/mk23/MK2RE0.png" id="8_j3mwi"]
+[ext_resource type="Texture2D" uid="uid://cnyexero04k23" path="res://Assets/Art/Sprites/mk23/MK2RF0.png" id="9_me62n"]
+[ext_resource type="Texture2D" uid="uid://cn63koapufgnb" path="res://Assets/Art/Sprites/mk23/MK2RG0.png" id="10_ynmxr"]
+[ext_resource type="Texture2D" uid="uid://cavimqm0fkbcg" path="res://Assets/Art/Sprites/mk23/MK2RH0.png" id="11_apg1g"]
+[ext_resource type="Texture2D" uid="uid://53qbqum5xn1t" path="res://Assets/Art/Sprites/mk23/MK2RI0.png" id="12_kt4ly"]
+[ext_resource type="Texture2D" uid="uid://degujpenowm1e" path="res://Assets/Art/Sprites/mk23/MK2RJ0.png" id="13_4ncr7"]
+[ext_resource type="Texture2D" uid="uid://c75qmyiy2d2o1" path="res://Assets/Art/Sprites/mk23/MK2RK0.png" id="14_u1fi3"]
+[ext_resource type="Texture2D" uid="uid://cb4bedgsfh488" path="res://Assets/Art/Sprites/mk23/MK2RL0.png" id="15_i8jad"]
+[ext_resource type="Texture2D" uid="uid://bol3k7ipt4edj" path="res://Assets/Art/Sprites/mk23/MK2RM0.png" id="16_v66fu"]
+[ext_resource type="Texture2D" uid="uid://d3egu6iyskyq7" path="res://Assets/Art/Sprites/mk23/MK2RN0.png" id="17_pofxl"]
+[ext_resource type="Texture2D" uid="uid://revmpyp1ivcg" path="res://Assets/Art/Sprites/mk23/MK23A0.png" id="18_bl0i7"]
+[ext_resource type="Texture2D" uid="uid://0pnmjbx26alr" path="res://Assets/Art/Sprites/mk23/MK23B0.png" id="19_rdcye"]
+[ext_resource type="Texture2D" uid="uid://6tu1kcfp88dt" path="res://Assets/Art/Sprites/mk23/MK23C0.png" id="20_ohk50"]
+[ext_resource type="Texture2D" uid="uid://dlbekbd8bysi2" path="res://Assets/Art/Sprites/mk23/MK23D0.png" id="21_bcxp2"]
+[ext_resource type="Texture2D" uid="uid://dm23xbjaglu6q" path="res://Assets/Art/focus.png" id="49_5n701"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_walli"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_onh25")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_n3a8t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_83ff2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d4kas")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_un8w6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hvy2m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_j3mwi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_me62n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ynmxr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_apg1g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_kt4ly")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_4ncr7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_u1fi3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_i8jad")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_v66fu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_pofxl")
+}],
+"loop": 0,
+"name": &"Reload",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_bl0i7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_rdcye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_ohk50")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_bcxp2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_onh25")
+}],
+"loop": 0,
+"name": &"Shoot",
+"speed": 5.0
+}]
+
+[node name="Pistol" type="Node3D" unique_id=373542889]
+script = ExtResource("1_4f27h")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1876754425]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1502333828]
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="GunSprite" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=114979047]
+texture_filter = 1
+position = Vector2(-186.06, 345.35)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_walli")
+animation = &"Shoot"
+
+[node name="GunRays" type="Node3D" parent="." unique_id=282192932]
+
+[node name="RayCast3D" type="RayCast3D" parent="GunRays" unique_id=1125729014]
+target_position = Vector3(0, 0, -20)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1842195551]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer2" unique_id=423985085]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer2/CenterContainer" unique_id=1067906239]
+visible = false
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("49_5n701")

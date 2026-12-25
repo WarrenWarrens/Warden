@@ -16,7 +16,9 @@ const ONE_HAND_DRAIN_MULT: float = 1.75
 @onready var interact_prompt: Label = $HUD/CanvasLayer/InteractPrompt
 @onready var axe = $Head/Axe
 @onready var pistol = $Head/Pistol
-@onready var weapons = [axe, pistol]
+@onready var pistol2 = $Head/Pistol2
+
+@onready var weapons = [axe, pistol, pistol2]
 @onready var ammo_counter = $HUD/MarginContainer/Stats/Ammo/AmmoValue
 @onready var ammo_label = $HUD/MarginContainer/Stats/Ammo2/AmmoLabel
 @onready var speed_label = $HUD/SpeedLabel

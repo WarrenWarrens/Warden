@@ -79,13 +79,15 @@ func _update_gun_motion(delta: float) -> void:
 
 func _fire() -> void:
 	is_firing = true
+	gun_sprite.play("Shoot")
 
-	if left:
-		gun_sprite.play("Shoot")
-		left = false
-	else:
-		gun_sprite.play("Shoot2")
-		left = true
+
+	#if left:
+		#gun_sprite.play("Shoot")
+		#left = false
+	#else:
+		#gun_sprite.play("Shoot2")
+		#left = true
 
 	sway_vel += Vector2(randf_range(-180.0, 180.0), 420.0)
 
