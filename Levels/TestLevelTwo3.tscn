@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="3_lrl1f"]
 [ext_resource type="Material" uid="uid://vsin3lp2dfo2" path="res://textures/grass_snow_02-color.tres" id="4_6702r"]
 [ext_resource type="Material" uid="uid://bi0bn6r6rs8rj" path="res://textures/grass_snow_03-roughness.tres" id="6_6f3yb"]
+[ext_resource type="Texture2D" uid="uid://yybkjmc1so0d" path="res://textures/TCom_Branches0039_1_masked_S.png" id="7_77piu"]
 [ext_resource type="PackedScene" uid="uid://cnrq14f0ccpl7" path="res://Scenes/ASCII.tscn" id="10_pnk82"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7a8fh"]
@@ -1789,6 +1790,9 @@ points = PackedVector3Array(-6, -0.5, 15, -6, -2.5, 15, -6.0000005, -0.49999967,
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g3bln"]
 points = PackedVector3Array(8, -1, 15.5, 8, -1.5, 15.5, -8, -1, 15.5, -8, -1.5, 15.5, 8, -1, -1, 8, -1.5, -1, -8, -1, -1, -8, -1.5, -1)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ttpud"]
+height = 9.732272
+
 [node name="TestLevelTwo" type="Node3D" unique_id=2038518312]
 
 [node name="Player" parent="." unique_id=1157179926 instance=ExtResource("1_pnk82")]
@@ -3352,7 +3356,6 @@ shape = SubResource("ConvexPolygonShape3D_aicre")
 shape = SubResource("ConvexPolygonShape3D_ycrf4")
 
 [node name="ColorRect" parent="." unique_id=974145003 instance=ExtResource("10_pnk82")]
-visible = false
 
 [node name="FuncGodotMap2" type="Node3D" parent="." unique_id=1264953307]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20.08443)
@@ -3561,3 +3564,27 @@ shape = SubResource("ConvexPolygonShape3D_08501")
 
 [node name="entity_0_brush_64_collision_shape" type="CollisionShape3D" parent="FuncGodotMap2/entity_0_worldspawn" unique_id=177172538]
 shape = SubResource("ConvexPolygonShape3D_g3bln")
+
+[node name="Tree" type="StaticBody3D" parent="." unique_id=1306669673]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -12.001589, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="Tree" unique_id=1591389590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9481864, 0)
+texture_filter = 0
+texture = ExtResource("7_77piu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tree" unique_id=650259646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33994776, 4.563045, 0)
+shape = SubResource("CapsuleShape3D_ttpud")
+
+[node name="Tree2" type="StaticBody3D" parent="." unique_id=850543959]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -7.4711437, 0, 4.2495313)
+
+[node name="Sprite3D" type="Sprite3D" parent="Tree2" unique_id=1994351709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9481864, 0)
+texture_filter = 0
+texture = ExtResource("7_77piu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tree2" unique_id=1193041807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33994776, 4.563045, 0)
+shape = SubResource("CapsuleShape3D_ttpud")

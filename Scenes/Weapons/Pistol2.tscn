@@ -101,7 +101,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"Shoot",
-"speed": 5.0
+"speed": 15.0
 }]
 
 [node name="Pistol" type="Node3D" unique_id=373542889]
