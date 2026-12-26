@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://c06bq8re3fu8d"
+path="res://.godot/imported/func_terrain.map-434c9e5cd3b8bc040a4c6cec73bcc9aa.tres"
+
+[deps]
+
+source_file="res://Levels/func_terrain.map"
+dest_files=["res://.godot/imported/func_terrain.map-434c9e5cd3b8bc040a4c6cec73bcc9aa.tres"]
+
+[params]
+

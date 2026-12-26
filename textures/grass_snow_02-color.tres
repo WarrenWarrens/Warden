@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://vsin3lp2dfo2"]
+
+[ext_resource type="Texture2D" uid="uid://ckr73pkgaya81" path="res://textures/grass_snow_02-color.png" id="1_jyax6"]
+
+[resource]
+albedo_texture = ExtResource("1_jyax6")
+metallic_specular = 0.0
+texture_filter = 2

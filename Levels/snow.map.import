@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://dnte5683c2v4v"
+path="res://.godot/imported/snow.map-79cfcad7e9a00b64d21547dd33f8981c.tres"
+
+[deps]
+
+source_file="res://Levels/snow.map"
+dest_files=["res://.godot/imported/snow.map-79cfcad7e9a00b64d21547dd33f8981c.tres"]
+
+[params]
+
