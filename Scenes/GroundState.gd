@@ -44,8 +44,8 @@ func enter(_data: Dictionary = {}) -> void:
 	player.holding_left_hand = true
 	player.holding_right_hand = true
 	PlayerStats.change_action(1)
-	player.equip_weapon(player.current_weapon_index)
-
+	player.equip_current_weapon()
+	
 func exit() -> void:
 	is_dodging = false
 	is_sliding = false

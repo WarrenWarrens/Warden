@@ -14,11 +14,8 @@ const ONE_HAND_DRAIN_MULT: float = 1.75
 @onready var ceiling_check: RayCast3D = $CeilingCheck
 @onready var interact_ray: RayCast3D = $Head/Camera3D/InteractionRay
 @onready var interact_prompt: Label = $HUD/CanvasLayer/InteractPrompt
-@onready var axe = $Head/Axe
-@onready var pistol = $Head/Pistol
-@onready var pistol2 = $Head/Pistol2
+@onready var weapon_manager: WeaponManager = $Head/Camera3D/WeaponManager
 
-@onready var weapons = [axe, pistol, pistol2]
 @onready var ammo_counter = $HUD/MarginContainer/Stats/Ammo/AmmoValue
 @onready var ammo_label = $HUD/MarginContainer/Stats/Ammo2/AmmoLabel
 @onready var speed_label = $HUD/SpeedLabel
@@ -37,6 +34,7 @@ var original_head_y: float
 
 func _ready() -> void:
 	get_window().grab_focus()
+	weapon_manager.ammo_updated.connect(_on_ammo_updated)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	original_capsule_height = collision_shape.shape.height
 	original_shape_y = collision_shape.position.y
@@ -60,8 +58,7 @@ func _process(_delta: float) -> void:
 			_handle_interaction(target, climbing)
 
 	if Input.is_action_just_pressed("switch_weapon") and not climbing and not is_aiming:
-		current_weapon_index = (current_weapon_index + 1) % weapons.size()
-		equip_weapon(current_weapon_index)
+		weapon_manager.switch_next()
 
 func _handle_interaction(target: Object, climbing: bool) -> void:
 	var hit_point = interact_ray.get_collision_point()
@@ -113,7 +110,7 @@ func is_climbing() -> bool:
 	return state_machine.is_in_state("hang") or state_machine.is_in_state("ladder")
 
 func get_current_weapon() -> Node:
-	return weapons[current_weapon_index]
+	return weapon_manager.get_current_weapon()
 
 func apply_look(yaw_change: float, pitch_change: float) -> void:
 	rotate_y(yaw_change)
@@ -122,38 +119,24 @@ func apply_look(yaw_change: float, pitch_change: float) -> void:
 
 func set_aiming_state(aiming: bool) -> void:
 	is_aiming = aiming
-	var w = get_current_weapon()
-	if w.has_method("set_aiming"):
-		w.set_aiming(aiming)
+	weapon_manager.set_aiming(aiming)
 
 func vault_over_obstacle() -> void:
 	global_position += Vector3(0, original_capsule_height * 0.9, 0) + (-transform.basis.z * 1.2)
 	head.position.y = original_head_y
 	state_machine.transition_to("ground")
 
-func equip_weapon(index: int) -> void:
-	for i in range(weapons.size()):
-		var active = (i == index)
-		weapons[i].visible = active
-		weapons[i].set_process(active)
-		weapons[i].set_physics_process(active)
-		if weapons[i].has_node("CanvasLayer"):
-			weapons[i].get_node("CanvasLayer").visible = active
-
-	var is_gun = weapons[index].get("is_gun") == true
-	ammo_counter.visible = is_gun
-	ammo_label.visible = is_gun
+func equip_current_weapon() -> void:
+	weapon_manager.equip_current()
 
 func hide_current_weapon() -> void:
-	var w = get_current_weapon()
-	w.visible = false
-	w.set_process(false)
-	w.set_physics_process(false)
-	if w.has_node("CanvasLayer"):
-		w.get_node("CanvasLayer").visible = false
-	ammo_counter.visible = false
-	ammo_label.visible = false
+	weapon_manager.hide_weapons()
 
+func _on_ammo_updated(display_text: String, show_ammo: bool) -> void:
+	ammo_counter.text = display_text
+	ammo_counter.visible = show_ammo
+	ammo_label.visible = show_ammo
+	
 func update_hand_states(wall_normal: Vector3) -> void:
 	var look_dot = (-transform.basis.z).dot(wall_normal)
 	var right_dot = transform.basis.x.dot(wall_normal)

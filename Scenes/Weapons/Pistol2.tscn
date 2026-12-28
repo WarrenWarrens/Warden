@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dibn8i71uh5u3"]
 
-[ext_resource type="Script" uid="uid://cl1k5arsgig02" path="res://Scripts/Weapons/Gun.gd" id="1_4f27h"]
+[ext_resource type="Script" uid="uid://bljpf2dp0vfnn" path="res://BaseGun.gd" id="1_uhyng"]
+[ext_resource type="Resource" uid="uid://d35kynb23a3dj" path="res://mk23_data.tres" id="2_n3a8t"]
 [ext_resource type="Texture2D" uid="uid://drgoobpav7tll" path="res://Assets/Art/Sprites/mk23/MK23E0.png" id="2_onh25"]
 [ext_resource type="Texture2D" uid="uid://cigodc1mqfnw" path="res://Assets/Art/Sprites/mk23/MK2FA0.png" id="3_n3a8t"]
 [ext_resource type="Texture2D" uid="uid://dwwir2dcl7pjb" path="res://Assets/Art/Sprites/mk23/MK2RA0.png" id="4_83ff2"]
@@ -21,7 +22,6 @@
 [ext_resource type="Texture2D" uid="uid://0pnmjbx26alr" path="res://Assets/Art/Sprites/mk23/MK23B0.png" id="19_rdcye"]
 [ext_resource type="Texture2D" uid="uid://6tu1kcfp88dt" path="res://Assets/Art/Sprites/mk23/MK23C0.png" id="20_ohk50"]
 [ext_resource type="Texture2D" uid="uid://dlbekbd8bysi2" path="res://Assets/Art/Sprites/mk23/MK23D0.png" id="21_bcxp2"]
-[ext_resource type="Texture2D" uid="uid://dm23xbjaglu6q" path="res://Assets/Art/focus.png" id="49_5n701"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_walli"]
 animations = [{
@@ -104,8 +104,9 @@ animations = [{
 "speed": 15.0
 }]
 
-[node name="Pistol" type="Node3D" unique_id=373542889]
-script = ExtResource("1_4f27h")
+[node name="MK23" type="Node3D" unique_id=373542889]
+script = ExtResource("1_uhyng")
+data = ExtResource("2_n3a8t")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1876754425]
 
@@ -126,31 +127,9 @@ texture_filter = 1
 position = Vector2(-186.06, 345.35)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_walli")
-animation = &"Shoot"
+animation = &"Reload"
 
 [node name="GunRays" type="Node3D" parent="." unique_id=282192932]
 
 [node name="RayCast3D" type="RayCast3D" parent="GunRays" unique_id=1125729014]
 target_position = Vector3(0, 0, -20)
-
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1842195551]
-
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer2" unique_id=423985085]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer2/CenterContainer" unique_id=1067906239]
-visible = false
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("49_5n701")

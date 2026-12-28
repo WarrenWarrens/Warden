@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://dny3a1sgp8jw0" path="res://Assets/Art/Axe/AXEGI0.png" id="10_ju8l8"]
 [ext_resource type="Texture2D" uid="uid://chgo2rahinxq8" path="res://Assets/Art/Axe/AXEGJ0.png" id="11_y21qs"]
 [ext_resource type="Texture2D" uid="uid://htkcxhkqxbj5" path="res://Assets/Art/Axe/AXEGK0.png" id="12_dsrmh"]
-[ext_resource type="Texture2D" uid="uid://dm23xbjaglu6q" path="res://Assets/Art/focus.png" id="13_m0kny"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5ygq1"]
 animations = [{
@@ -84,6 +83,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="WeaponSprite" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=114979047]
+texture_filter = 1
 position = Vector2(-50, 213.455)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_5ygq1")
@@ -93,25 +93,3 @@ animation = &"Attack"
 
 [node name="RayCast3D" type="RayCast3D" parent="GunRays" unique_id=1125729014]
 target_position = Vector3(0, 0, -20)
-
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1842195551]
-
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer2" unique_id=423985085]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer2/CenterContainer" unique_id=1067906239]
-visible = false
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("13_m0kny")

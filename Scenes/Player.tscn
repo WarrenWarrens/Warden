@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://b0gd8hrqpvtbb" path="res://Scripts/Player.gd" id="1_onrkg"]
 [ext_resource type="Script" uid="uid://coq3vktn3p1tr" path="res://Scripts/InteractionRay.gd" id="2_gntrk"]
 [ext_resource type="PackedScene" uid="uid://bdxry7miuj5j7" path="res://Scenes/Weapons/Axe.tscn" id="2_kyqiw"]
+[ext_resource type="Script" uid="uid://boagio1labewn" path="res://Scenes/weapon_manager.gd" id="3_1e7my"]
 [ext_resource type="PackedScene" uid="uid://ce82q17jqo7s3" path="res://Scenes/Weapons/Kick.tscn" id="3_52ee3"]
+[ext_resource type="Texture2D" uid="uid://dm23xbjaglu6q" path="res://Assets/Art/focus.png" id="3_o3h8g"]
 [ext_resource type="Script" uid="uid://eh1pb01xwdl0" path="res://Scripts/Weapons/Kick.gd" id="4_bhhdu"]
 [ext_resource type="PackedScene" uid="uid://dvewtmm6d837k" path="res://Scenes/HUD.tscn" id="4_dewec"]
 [ext_resource type="PackedScene" uid="uid://bqmqhk1fsyhsm" path="res://Scenes/Weapons/Pistol.tscn" id="4_nn08x"]
@@ -35,14 +37,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0)
 target_position = Vector3(0, 0, -8)
 script = ExtResource("2_gntrk")
 
-[node name="Kick" parent="Head" unique_id=373542889 instance=ExtResource("3_52ee3")]
+[node name="WeaponManager" type="Node3D" parent="Head/Camera3D" unique_id=111367273]
+script = ExtResource("3_1e7my")
+
+[node name="WeaponHUD" type="CanvasLayer" parent="Head/Camera3D/WeaponManager" unique_id=2042355208]
+
+[node name="CenterContainer" type="CenterContainer" parent="Head/Camera3D/WeaponManager/WeaponHUD" unique_id=2095575737]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Crosshair" type="Sprite2D" parent="Head/Camera3D/WeaponManager/WeaponHUD/CenterContainer" unique_id=1344325723]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_o3h8g")
+
+[node name="MK23" parent="Head/Camera3D/WeaponManager" unique_id=421277989 instance=ExtResource("7_miouo")]
+
+[node name="Kick" parent="Head/Camera3D/WeaponManager" unique_id=373542889 instance=ExtResource("3_52ee3")]
 script = ExtResource("4_bhhdu")
 
-[node name="Axe" parent="Head" unique_id=1316928759 instance=ExtResource("2_kyqiw")]
+[node name="Axe" parent="Head/Camera3D/WeaponManager" unique_id=1316928759 instance=ExtResource("2_kyqiw")]
 
-[node name="Pistol" parent="Head" unique_id=1175262872 instance=ExtResource("4_nn08x")]
-
-[node name="Pistol2" parent="Head" unique_id=421277989 instance=ExtResource("7_miouo")]
+[node name="DualBerettas" parent="Head/Camera3D/WeaponManager" unique_id=1175262872 instance=ExtResource("4_nn08x")]
 
 [node name="CeilingCheck" type="RayCast3D" parent="." unique_id=962993918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

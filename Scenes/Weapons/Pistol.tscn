@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bqmqhk1fsyhsm"]
 
-[ext_resource type="Script" uid="uid://cl1k5arsgig02" path="res://Scripts/Weapons/Gun.gd" id="1_suvpv"]
+[ext_resource type="Script" uid="uid://bljpf2dp0vfnn" path="res://BaseGun.gd" id="1_qw47q"]
 [ext_resource type="Texture2D" uid="uid://de508qvatmtfo" path="res://Assets/Art/Dual Beretta/B92IA0.png" id="2_dsreo"]
+[ext_resource type="Script" uid="uid://bdjxeu54ts425" path="res://GunData.gd" id="2_suvpv"]
 [ext_resource type="Texture2D" uid="uid://djfufjhpuahf8" path="res://Assets/Art/Dual Beretta/B92LA0.png" id="3_ukny8"]
 [ext_resource type="Texture2D" uid="uid://brof1l5ath5gk" path="res://Assets/Art/Dual Beretta/B92LB0.png" id="4_fqojh"]
 [ext_resource type="Texture2D" uid="uid://bqh554o8nyerw" path="res://Assets/Art/Dual Beretta/B92LC0.png" id="5_qf115"]
@@ -48,7 +49,10 @@
 [ext_resource type="Texture2D" uid="uid://tu6dg0hqfyb3" path="res://Assets/Art/Dual Beretta/D92RG0.png" id="46_rg1jp"]
 [ext_resource type="Texture2D" uid="uid://d76hbso0mke8" path="res://Assets/Art/Dual Beretta/D92RF0.png" id="47_2orne"]
 [ext_resource type="Texture2D" uid="uid://b7l1q5xwdhkbm" path="res://Assets/Art/Dual Beretta/D92RE0.png" id="48_c01gr"]
-[ext_resource type="Texture2D" uid="uid://dm23xbjaglu6q" path="res://Assets/Art/focus.png" id="49_r3vot"]
+
+[sub_resource type="Resource" id="Resource_dsreo"]
+script = ExtResource("2_suvpv")
+metadata/_custom_type_script = "uid://bdjxeu54ts425"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_walli"]
 animations = [{
@@ -234,7 +238,8 @@ animations = [{
 }]
 
 [node name="Pistol" type="Node3D" unique_id=373542889]
-script = ExtResource("1_suvpv")
+script = ExtResource("1_qw47q")
+data = SubResource("Resource_dsreo")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1876754425]
 
@@ -252,6 +257,7 @@ size_flags_vertical = 8
 metadata/_edit_use_anchors_ = true
 
 [node name="GunSprite" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=114979047]
+texture_filter = 1
 position = Vector2(2, 450)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_walli")
@@ -261,25 +267,3 @@ animation = &"Idle"
 
 [node name="RayCast3D" type="RayCast3D" parent="GunRays" unique_id=1125729014]
 target_position = Vector3(0, 0, -20)
-
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1842195551]
-
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer2" unique_id=423985085]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer2/CenterContainer" unique_id=1067906239]
-visible = false
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("49_r3vot")
