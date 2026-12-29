@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bqmqhk1fsyhsm"]
 
-[ext_resource type="Script" uid="uid://bljpf2dp0vfnn" path="res://BaseGun.gd" id="1_qw47q"]
+[ext_resource type="Script" uid="uid://bljpf2dp0vfnn" path="res://Scripts/BaseGun.gd" id="1_qw47q"]
 [ext_resource type="Texture2D" uid="uid://de508qvatmtfo" path="res://Assets/Art/Dual Beretta/B92IA0.png" id="2_dsreo"]
-[ext_resource type="Script" uid="uid://bdjxeu54ts425" path="res://GunData.gd" id="2_suvpv"]
+[ext_resource type="Script" uid="uid://bdjxeu54ts425" path="res://Scripts/GunData.gd" id="2_suvpv"]
 [ext_resource type="Texture2D" uid="uid://djfufjhpuahf8" path="res://Assets/Art/Dual Beretta/B92LA0.png" id="3_ukny8"]
 [ext_resource type="Texture2D" uid="uid://brof1l5ath5gk" path="res://Assets/Art/Dual Beretta/B92LB0.png" id="4_fqojh"]
 [ext_resource type="Texture2D" uid="uid://bqh554o8nyerw" path="res://Assets/Art/Dual Beretta/B92LC0.png" id="5_qf115"]

@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://bvx533ibodpma"]
+
+[ext_resource type="Script" uid="uid://bljpf2dp0vfnn" path="res://Scripts/BaseGun.gd" id="1_6wy77"]
+[ext_resource type="Resource" uid="uid://dltprwered3xy" path="res://Magnum.tres" id="2_6wy77"]
+[ext_resource type="Texture2D" uid="uid://23d3hri7qlim" path="res://Assets/Art/Sprites/am/AUMRA0.png" id="3_r2uxt"]
+[ext_resource type="Texture2D" uid="uid://djc5q0vf1ages" path="res://Assets/Art/Sprites/am/AUEPG0.png" id="4_ei68b"]
+[ext_resource type="Texture2D" uid="uid://ckg68lh5qktxi" path="res://Assets/Art/Sprites/am/AUERA0.png" id="5_3leqh"]
+[ext_resource type="Texture2D" uid="uid://mdx02qs01qcr" path="res://Assets/Art/Sprites/am/AUERB0.png" id="6_yj2a1"]
+[ext_resource type="Texture2D" uid="uid://bhfb4d1fkuy6q" path="res://Assets/Art/Sprites/am/AUERC0.png" id="7_85w1n"]
+[ext_resource type="Texture2D" uid="uid://bm6peh26ng5hg" path="res://Assets/Art/Sprites/am/AUERD0.png" id="8_ws5ic"]
+[ext_resource type="Texture2D" uid="uid://b5isjwq8rjuxf" path="res://Assets/Art/Sprites/am/AUERE0.png" id="9_wbl38"]
+[ext_resource type="Texture2D" uid="uid://c3s8s2jugg573" path="res://Assets/Art/Sprites/am/AUERF0.png" id="10_3q1sm"]
+[ext_resource type="Texture2D" uid="uid://5yf1u7vuugy7" path="res://Assets/Art/Sprites/am/AUERG0.png" id="11_hcpji"]
+[ext_resource type="Texture2D" uid="uid://dnjyswwodm2ym" path="res://Assets/Art/Sprites/am/AUERH0.png" id="12_05h8j"]
+[ext_resource type="Texture2D" uid="uid://c1te8b5glosfs" path="res://Assets/Art/Sprites/am/AUERI0.png" id="13_dc3f3"]
+[ext_resource type="Texture2D" uid="uid://bh3u00nhcfhto" path="res://Assets/Art/Sprites/am/AUMRJ0.png" id="14_36frr"]
+[ext_resource type="Texture2D" uid="uid://r02qkdabev0u" path="res://Assets/Art/Sprites/am/AUMRK0.png" id="15_rm0tu"]
+[ext_resource type="Texture2D" uid="uid://ghep7x345opo" path="res://Assets/Art/Sprites/am/AUMRL0.png" id="16_ofqi5"]
+[ext_resource type="Texture2D" uid="uid://c3udrih5yaic3" path="res://Assets/Art/Sprites/am/AUMFA0.png" id="17_d82qs"]
+[ext_resource type="Texture2D" uid="uid://8asgliro2wcy" path="res://Assets/Art/Sprites/am/AUMFB0.png" id="18_fw7u6"]
+[ext_resource type="Texture2D" uid="uid://6raau45yy5k1" path="res://Assets/Art/Sprites/am/AUMPA0.png" id="19_vfc6r"]
+[ext_resource type="Texture2D" uid="uid://cfcfbbrp4ndpk" path="res://Assets/Art/Sprites/am/AUMPB0.png" id="20_dyfpi"]
+[ext_resource type="Texture2D" uid="uid://dhtihph18rtx7" path="res://Assets/Art/Sprites/am/AUMPC0.png" id="21_fclju"]
+[ext_resource type="Texture2D" uid="uid://ucd2rki2fpgq" path="res://Assets/Art/Sprites/am/AUMPD0.png" id="22_k7xrj"]
+[ext_resource type="Texture2D" uid="uid://b6qtg48l275qo" path="res://Assets/Art/Sprites/am/AUMPE0.png" id="23_xs03h"]
+[ext_resource type="Texture2D" uid="uid://d4m2t48r06qus" path="res://Assets/Art/Sprites/am/AUMPF0.png" id="24_aaccj"]
+[ext_resource type="Texture2D" uid="uid://n5ft1vuhukf5" path="res://Assets/Art/Sprites/am/AUMPG0.png" id="25_qoty2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_walli"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_r2uxt")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ei68b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3leqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yj2a1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_85w1n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ws5ic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wbl38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_3q1sm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_hcpji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_05h8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_dc3f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_36frr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_rm0tu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ofqi5")
+}],
+"loop": 0,
+"name": &"Reload",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_d82qs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_fw7u6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_vfc6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_dyfpi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_fclju")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_k7xrj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_xs03h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_aaccj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_qoty2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r2uxt")
+}],
+"loop": 0,
+"name": &"Shoot",
+"speed": 10.0
+}]
+
+[node name="Magnum" type="Node3D" unique_id=373542889]
+script = ExtResource("1_6wy77")
+data = ExtResource("2_6wy77")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1876754425]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1502333828]
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="GunSprite" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=114979047]
+texture_filter = 1
+position = Vector2(-186.06, 345.35)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_walli")
+animation = &"Idle"
+
+[node name="GunRays" type="Node3D" parent="." unique_id=282192932]
+
+[node name="RayCast3D" type="RayCast3D" parent="GunRays" unique_id=1125729014]
+target_position = Vector3(0, 0, -20)

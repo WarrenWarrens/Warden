@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GunData" format=3 uid="uid://dltprwered3xy"]
+
+[ext_resource type="Script" uid="uid://bdjxeu54ts425" path="res://Scripts/GunData.gd" id="1_08w3s"]
+
+[resource]
+script = ExtResource("1_08w3s")
+weapon_name = "Magnum"
+damage = 50.0
+mag_size = 8
+metadata/_custom_type_script = "uid://bdjxeu54ts425"
