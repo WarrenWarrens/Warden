@@ -26,6 +26,7 @@ enum FireMode {
 @export var noise_radius: float = 20.0        # Great for stealth / suppressed or non-lethal guns!
 @export var pellets_per_shot: int = 1         # >1 for shotguns or flechette/beanbag rounds
 @export var spread_degrees: float = 0.0
+@export var non_lethal_duration: float = 3.0  # Seconds for non-lethal body shots to drain stamina
 
 @export_group("Handling & Spring Wobble")
 @export var alternate_shoot_anims: bool = false  # True for Dual Berettas ("Shoot" / "Shoot2")
@@ -36,3 +37,6 @@ enum FireMode {
 @export var spring_damping: float = 30.0
 @export var recoil_kick: Vector2 = Vector2(180.0, 420.0) # X = random horizontal range, Y = upward kick
 @export var wobble_amp: Vector2 = Vector2(3.5, 2.5)
+
+# 0.5 = light & snappy, 1.0 = standard pistol, 2.0+ = heavy & wobbly
+@export_range(0.5, 3.0, 0.05) var weight: float = 1.0

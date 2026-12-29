@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cd2dhbrs1pggl" path="res://textures/concrete1.png" id="6_5xh23"]
 [ext_resource type="Material" uid="uid://bi0bn6r6rs8rj" path="res://textures/grass_snow_03-roughness.tres" id="6_6f3yb"]
 [ext_resource type="Texture2D" uid="uid://yybkjmc1so0d" path="res://textures/TCom_Branches0039_1_masked_S.png" id="7_77piu"]
+[ext_resource type="PackedScene" uid="uid://bn00qbqdha0b5" path="res://BaseNPC.tscn" id="9_d1eju"]
 [ext_resource type="PackedScene" uid="uid://cnrq14f0ccpl7" path="res://Scenes/ASCII.tscn" id="10_pnk82"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7a8fh"]
@@ -3640,3 +3641,14 @@ texture = ExtResource("7_77piu")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Tree" unique_id=650259646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33994776, 4.563045, 0)
 shape = SubResource("CapsuleShape3D_ttpud")
+
+[node name="NPC" type="Node3D" parent="." unique_id=403233515]
+
+[node name="BaseNPC" parent="NPC" unique_id=1862803270 instance=ExtResource("9_d1eju")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -49.905144, 4.9019065, 0)
+
+[node name="BaseNPC2" parent="NPC" unique_id=90152796 instance=ExtResource("9_d1eju")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -29.586771, 4.9019065, 35.96853)
+
+[node name="BaseNPC3" parent="NPC" unique_id=702237830 instance=ExtResource("9_d1eju")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -40.69258, 4.9019065, -13.952681)

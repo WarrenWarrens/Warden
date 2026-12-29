@@ -9,7 +9,19 @@ var weapons: Array[Node] = []
 var current_index: int = 0
 var default_crosshair_texture: Texture2D
 
+
+func _process(_delta: float) -> void:
+	if not crosshair.visible:
+		return
+
+	var w = get_current_weapon()
+	if w and w.has_method("get_aim_screen_position"):
+		crosshair.global_position = w.get_aim_screen_position()
+	else:
+		crosshair.global_position = get_viewport().get_visible_rect().size * 0.5
+		
 func _ready() -> void:
+	crosshair.centered = true
 	default_crosshair_texture = crosshair.texture
 	crosshair.visible = false
 

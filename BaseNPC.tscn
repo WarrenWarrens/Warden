@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://bn00qbqdha0b5"]
+
+[ext_resource type="Script" uid="uid://bk80avgbqh7jt" path="res://BaseNPC.gd" id="1_01gjj"]
+[ext_resource type="Script" uid="uid://ds63xi4kmrbsk" path="res://Scripts/NPC/NPCData.gd" id="2_7857o"]
+[ext_resource type="Texture2D" uid="uid://bh70ixcfe8m8v" path="res://Assets/Art/Sprites/e.png" id="2_ckh21"]
+[ext_resource type="Script" uid="uid://xlc7n0st8018" path="res://NPCHurtbox.gd" id="3_ckh21"]
+[ext_resource type="Texture2D" uid="uid://cpqoi264yljm5" path="res://Assets/Art/Sprites/blast/IPLEA0.png" id="5_rcoch"]
+
+[sub_resource type="Resource" id="Resource_ckh21"]
+script = ExtResource("2_7857o")
+metadata/_custom_type_script = "uid://ds63xi4kmrbsk"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ttpud"]
+radius = 0.4749756
+height = 0.9499512
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7857o"]
+atlas = ExtResource("2_ckh21")
+region = Rect2(170, 388, 85, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcoch"]
+atlas = ExtResource("2_ckh21")
+region = Rect2(1079, 495, 83, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvm4x"]
+atlas = ExtResource("2_ckh21")
+region = Rect2(0, 18, 83, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwx0y"]
+atlas = ExtResource("2_ckh21")
+region = Rect2(0, 204, 83, 93)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ttpud"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7857o")
+}],
+"loop": 1,
+"name": &"back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcoch")
+}],
+"loop": 1,
+"name": &"downed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvm4x")
+}],
+"loop": 1,
+"name": &"front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwx0y")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwx0y")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vyp0t"]
+radius = 0.3746338
+height = 0.7492676
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tgb25"]
+radius = 0.17208214
+
+[node name="BaseNPC" type="CharacterBody3D" unique_id=1862803270]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_01gjj")
+data = SubResource("Resource_ckh21")
+
+[node name="DebugViewport" type="SubViewport" parent="." unique_id=2086314007]
+transparent_bg = true
+size = Vector2i(160, 64)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DebugViewport" unique_id=977925393]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StateLabel" type="Label" parent="DebugViewport/VBoxContainer" unique_id=728519071]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="DebugViewport/VBoxContainer" unique_id=1788174954]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="DebugViewport/VBoxContainer" unique_id=79586471]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+show_percentage = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1560817298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024291992, 0)
+shape = SubResource("CapsuleShape3D_ttpud")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=469440731]
+flip_h = true
+billboard = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_ttpud")
+animation = &"right"
+
+[node name="BodyHurtbox" type="Area3D" parent="." unique_id=440508285]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_ckh21")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyHurtbox" unique_id=426853987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07507324, 0)
+shape = SubResource("CapsuleShape3D_vyp0t")
+debug_color = Color(0.6819571, 0.50312144, 0, 0.41960785)
+
+[node name="HeadHurtbox" type="Area3D" parent="." unique_id=220204688]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_ckh21")
+is_head = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadHurtbox" unique_id=639911768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40761694, 0)
+shape = SubResource("SphereShape3D_tgb25")
+debug_color = Color(0.9843137, 0, 0, 0.41960785)
+
+[node name="DebugSprite" type="Sprite3D" parent="." unique_id=1337046608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+billboard = 1
+texture_filter = 0
+texture = ExtResource("5_rcoch")

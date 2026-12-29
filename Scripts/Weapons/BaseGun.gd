@@ -27,6 +27,7 @@ var wobble_time: float = 0.0
 const SWAY_MAX_OFFSET: Vector2 = Vector2(90.0, 55.0)
 const SWAY_RETURN_SPEED: float = 6.0
 const TILT_AMOUNT: float = 0.0018
+var current_aim_offset: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	base_pos = gun_sprite.position
@@ -40,6 +41,9 @@ func _configure_rays() -> void:
 	for ray in gun_rays.get_children():
 		if ray is RayCast3D:
 			ray.target_position = Vector3(0.0, 0.0, -data.range_meters)
+			ray.collide_with_areas = true
+			ray.collide_with_bodies = true
+			ray.collision_mask = 0b0011 # Layer 1 (World) + Layer 2 (Hurtboxes)
 
 func set_equipped(active: bool) -> void:
 	visible = active
@@ -64,10 +68,13 @@ func set_aiming(aiming: bool) -> void:
 
 func add_mouse_sway(mouse_relative: Vector2) -> void:
 	if not data: return
-	sway_target += mouse_relative * data.sway_sensitivity
+	sway_target += mouse_relative * data.sway_sensitivity * data.weight
 	sway_target.x = clamp(sway_target.x, -SWAY_MAX_OFFSET.x, SWAY_MAX_OFFSET.x)
 	sway_target.y = clamp(sway_target.y, -SWAY_MAX_OFFSET.y, SWAY_MAX_OFFSET.y)
 
+func get_aim_screen_position() -> Vector2:
+	return (get_viewport().get_visible_rect().size * 0.5) + current_aim_offset
+	
 func _process(delta: float) -> void:
 	if not data: return
 	_update_gun_motion(delta)
@@ -93,24 +100,34 @@ func _process(delta: float) -> void:
 			_on_dry_fire()
 
 func _update_gun_motion(delta: float) -> void:
-	sway_target = sway_target.lerp(Vector2.ZERO, delta * SWAY_RETURN_SPEED)
+	var dt := minf(delta, 0.033) # Keeps spring physics stable on lag spikes
+	var w := data.weight
 
-	var displacement = sway_pos - sway_target
-	var spring_accel = (-data.spring_stiffness * displacement) - (data.spring_damping * sway_vel)
-	sway_vel += spring_accel * delta
-	sway_pos += sway_vel * delta
+	var effective_return := SWAY_RETURN_SPEED / w
+	var effective_stiffness := data.spring_stiffness / w
+	var effective_damping := data.spring_damping / pow(w, 0.75)
+	var effective_raise := data.aim_raise_speed / sqrt(w)
 
-	var idle_wobble = Vector2.ZERO
+	sway_target = sway_target.lerp(Vector2.ZERO, dt * effective_return)
+
+	var displacement := sway_pos - sway_target
+	var spring_accel := (-effective_stiffness * displacement) - (effective_damping * sway_vel)
+	sway_vel += spring_accel * dt
+	sway_pos += sway_vel * dt
+
+	var idle_wobble := Vector2.ZERO
 	if is_aiming:
-		wobble_time += delta
-		idle_wobble.x = sin(wobble_time * 2.4) * data.wobble_amp.x
-		idle_wobble.y = cos(wobble_time * 1.8) * data.wobble_amp.y
+		wobble_time += dt
+		idle_wobble.x = sin(wobble_time * 2.4) * data.wobble_amp.x * w
+		idle_wobble.y = cos(wobble_time * 1.8) * data.wobble_amp.y * w
 
-	var rest_pos = base_pos if is_aiming else base_pos + Vector2(0.0, data.lowered_y_offset)
-	var target_pos = rest_pos + sway_pos + idle_wobble
+	current_aim_offset = sway_pos + idle_wobble if is_aiming else Vector2.ZERO
 
-	gun_sprite.position = gun_sprite.position.lerp(target_pos, delta * data.aim_raise_speed)
-	gun_sprite.rotation = lerp(gun_sprite.rotation, sway_pos.x * TILT_AMOUNT, delta * 12.0)
+	var rest_pos := base_pos if is_aiming else base_pos + Vector2(0.0, data.lowered_y_offset)
+	var target_pos := rest_pos + sway_pos + idle_wobble
+
+	gun_sprite.position = gun_sprite.position.lerp(target_pos, dt * effective_raise)
+	gun_sprite.rotation = lerp(gun_sprite.rotation, sway_pos.x * TILT_AMOUNT, dt * 12.0)
 
 func _fire() -> void:
 	is_busy = true
@@ -175,15 +192,26 @@ func _on_dry_fire() -> void:
 # --- Override Hook for Special Weapons ---
 func _execute_shot() -> void:
 	var primary_ray: RayCast3D = gun_rays.get_child(0)
-	if not primary_ray: return
+	var cam := get_viewport().get_camera_3d()
+	if not primary_ray or not cam:
+		return
+
+	# Cast from the exact screen pixel where the wobbling crosshair currently sits
+	var screen_pos := get_aim_screen_position()
+	var ray_origin := cam.project_ray_origin(screen_pos)
+	var ray_dir := cam.project_ray_normal(screen_pos)
+
+	primary_ray.global_position = ray_origin
+	primary_ray.look_at(ray_origin + ray_dir * 10.0, cam.global_transform.basis.y)
+	var aim_basis := primary_ray.global_transform.basis
 
 	for i in range(data.pellets_per_shot):
-		var spread_rad = deg_to_rad(data.spread_degrees)
-		primary_ray.rotation = Vector3(
-			randf_range(-spread_rad, spread_rad),
-			randf_range(-spread_rad, spread_rad),
-			0.0
-		)
+		primary_ray.global_transform.basis = aim_basis
+		if data.spread_degrees > 0.0:
+			var spread_rad := deg_to_rad(data.spread_degrees)
+			primary_ray.rotate_object_local(Vector3.RIGHT, randf_range(-spread_rad, spread_rad))
+			primary_ray.rotate_object_local(Vector3.UP, randf_range(-spread_rad, spread_rad))
+
 		primary_ray.force_raycast_update()
 
 		if primary_ray.is_colliding():
@@ -192,6 +220,7 @@ func _execute_shot() -> void:
 				"damage": data.damage,
 				"damage_type": data.damage_type,
 				"is_lethal": data.damage_type == GunData.DamageType.LETHAL,
+				"non_lethal_duration": data.non_lethal_duration,
 				"hit_point": primary_ray.get_collision_point(),
 				"hit_normal": primary_ray.get_collision_normal(),
 				"weapon_name": data.weapon_name,
@@ -199,31 +228,9 @@ func _execute_shot() -> void:
 			if hit_target.has_method("take_hit"):
 				hit_target.take_hit(hit_info)
 
+	# Reset ray transform back to local zero after firing
+	primary_ray.position = Vector3.ZERO
 	primary_ray.rotation = Vector3.ZERO
-
-#func _reload() -> void:
-	#var needed = data.mag_size - ammo_in_mag
-	#var available = PlayerInventory.get_ammo(data.ammo_type)
-	#if needed <= 0 or available <= 0:
-		#return
-#
-	#is_busy = true
-	#if gun_sprite.sprite_frames.has_animation("Reload"):
-		#gun_sprite.play("Reload")
-		#await gun_sprite.animation_finished
-	#else:
-		#await get_tree().create_timer(1.0).timeout
-#
-	#var loaded = min(needed, available)
-	#PlayerInventory.change_ammo(data.ammo_type, -loaded)
-	#ammo_in_mag += loaded
-#
-	#is_busy = false
-	#gun_sprite.play("Idle")
-#
-#func _on_dry_fire() -> void:
-	## Play a click sound or auto-trigger reload later
-	#pass
 
 func get_ammo_display() -> String:
 	if not data: return ""

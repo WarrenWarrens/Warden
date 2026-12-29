@@ -133,3 +133,5 @@ animation = &"Reload"
 
 [node name="RayCast3D" type="RayCast3D" parent="GunRays" unique_id=1125729014]
 target_position = Vector3(0, 0, -20)
+collision_mask = 3
+collide_with_areas = true
