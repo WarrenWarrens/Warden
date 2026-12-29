@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ckudr8chj1kgo"]
 
-[ext_resource type="Script" uid="uid://b0gd8hrqpvtbb" path="res://Scripts/Player.gd" id="1_onrkg"]
-[ext_resource type="Script" uid="uid://coq3vktn3p1tr" path="res://Scripts/InteractionRay.gd" id="2_gntrk"]
-[ext_resource type="Script" uid="uid://boagio1labewn" path="res://Scenes/WeaponManager.gd" id="3_1e7my"]
+[ext_resource type="Script" uid="uid://b0gd8hrqpvtbb" path="res://Scripts/Player/Player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://coq3vktn3p1tr" path="res://Scripts/Player/InteractionRay.gd" id="2_gntrk"]
+[ext_resource type="Script" uid="uid://boagio1labewn" path="res://Scenes/Weapons/WeaponManager.gd" id="3_1e7my"]
 [ext_resource type="Texture2D" uid="uid://dm23xbjaglu6q" path="res://Assets/Art/focus.png" id="3_o3h8g"]
 [ext_resource type="PackedScene" uid="uid://dvewtmm6d837k" path="res://Scenes/HUD.tscn" id="4_dewec"]
 [ext_resource type="PackedScene" uid="uid://bqmqhk1fsyhsm" path="res://Scenes/Weapons/Pistol.tscn" id="4_nn08x"]
@@ -10,9 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://dibn8i71uh5u3" path="res://Scenes/Weapons/MK23.tscn" id="7_miouo"]
 [ext_resource type="PackedScene" uid="uid://bvx533ibodpma" path="res://Scenes/Weapons/Magnum.tscn" id="7_o3h8g"]
 [ext_resource type="Script" uid="uid://8bmotilhhsdq" path="res://Scripts/Player/States/PlayerStateMachine.gd" id="9_glx4g"]
-[ext_resource type="Script" uid="uid://wkso8w5dhqxb" path="res://Scenes/GroundState.gd" id="10_miouo"]
-[ext_resource type="Script" uid="uid://cm11nmb4y8lfr" path="res://Scenes/HangState.gd" id="11_o3h8g"]
-[ext_resource type="Script" uid="uid://b6g443wa8sy3s" path="res://Scenes/LadderState.gd" id="12_1e7my"]
+[ext_resource type="Script" uid="uid://wkso8w5dhqxb" path="res://Scripts/Player/States/GroundState.gd" id="10_miouo"]
+[ext_resource type="Script" uid="uid://cm11nmb4y8lfr" path="res://Scripts/Player/States/HangState.gd" id="11_o3h8g"]
+[ext_resource type="Script" uid="uid://b6g443wa8sy3s" path="res://Scripts/Player/States/LadderState.gd" id="12_1e7my"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ttpud"]
 radius = 0.6

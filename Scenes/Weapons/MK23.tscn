@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dibn8i71uh5u3"]
 
-[ext_resource type="Script" uid="uid://bljpf2dp0vfnn" path="res://Scripts/BaseGun.gd" id="1_mnfqt"]
-[ext_resource type="Resource" uid="uid://d35kynb23a3dj" path="res://mk23_data.tres" id="2_b3h1m"]
+[ext_resource type="Script" uid="uid://bljpf2dp0vfnn" path="res://Scripts/Weapons/BaseGun.gd" id="1_mnfqt"]
+[ext_resource type="Resource" uid="uid://d35kynb23a3dj" path="res://Resources/Weapons/mk23_data.tres" id="2_b3h1m"]
 [ext_resource type="Texture2D" uid="uid://drgoobpav7tll" path="res://Assets/Art/Sprites/mk23/MK23E0.png" id="3_vnv6y"]
 [ext_resource type="Texture2D" uid="uid://cigodc1mqfnw" path="res://Assets/Art/Sprites/mk23/MK2FA0.png" id="4_n2i8u"]
 [ext_resource type="Texture2D" uid="uid://dwwir2dcl7pjb" path="res://Assets/Art/Sprites/mk23/MK2RA0.png" id="5_8rv2m"]
