@@ -77,7 +77,7 @@ func _play_drop_hop() -> void:
 		_on_body_entered(body)
 
 func _on_body_entered(body: Node3D) -> void:
-	print("PICKUP HIT BY: ", body.name, " | groups:", body.get_groups(), " | can_collect:", can_collect, " | has_data:", data != null)
+	#print("PICKUP HIT BY: ", body.name, " | groups:", body.get_groups(), " | can_collect:", can_collect, " | has_data:", data != null)
 	if not can_collect or not data or not body.is_in_group("player"):
 		return
 

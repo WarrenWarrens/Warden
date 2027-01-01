@@ -1838,8 +1838,6 @@ visible = false
 
 [node name="Player" parent="." unique_id=1157179926 instance=ExtResource("1_pnk82")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.217064, 1.6773872, 5.60435)
-collision_layer = 3
-collision_mask = 3
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=462857071]
 transform = Transform3D(-0.8407871, 0.541366, 0, -0.541366, -0.8407871, 0, 0, 0, 1, -62.59576, 86.01305, 0)

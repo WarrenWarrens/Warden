@@ -41,7 +41,6 @@ func _ready() -> void:
 	original_shape_y = collision_shape.position.y
 	original_head_y = head.position.y
 	interact_ray.add_exception(self)
-	print("PLAYER -> layer:", collision_layer, " mask:", collision_mask, " groups:", get_groups())
 
 	camera.current = true
 	floor_constant_speed = true
