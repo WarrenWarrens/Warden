@@ -17,8 +17,9 @@
 radius = 0.6
 height = 4.8
 
-[node name="Player" type="CharacterBody3D" unique_id=1157179926]
-collision_mask = 6
+[node name="Player" type="CharacterBody3D" unique_id=1157179926 groups=["player"]]
+collision_layer = 4
+collision_mask = 5
 script = ExtResource("1_onrkg")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1066914389 node_paths=PackedStringArray("initial_state")]

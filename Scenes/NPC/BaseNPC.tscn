@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bn00qbqdha0b5"]
 
 [ext_resource type="Script" uid="uid://bk80avgbqh7jt" path="res://Scripts/NPC/BaseNPC.gd" id="1_01gjj"]
+[ext_resource type="Script" uid="uid://c7eg3owewkc20" path="res://Scripts/Items/PickupData.gd" id="2_7po00"]
 [ext_resource type="Script" uid="uid://ds63xi4kmrbsk" path="res://Scripts/NPC/NPCData.gd" id="2_7857o"]
 [ext_resource type="Texture2D" uid="uid://bh70ixcfe8m8v" path="res://Assets/Art/Sprites/e.png" id="2_ckh21"]
 [ext_resource type="Script" uid="uid://xlc7n0st8018" path="res://Scripts/NPC/NPCHurtbox.gd" id="3_ckh21"]
+[ext_resource type="PackedScene" uid="uid://rv64feulh6ti" path="res://Scenes/Items/ItemPickup.tscn" id="4_ijrh4"]
 [ext_resource type="Texture2D" uid="uid://cpqoi264yljm5" path="res://Assets/Art/Sprites/blast/IPLEA0.png" id="5_rcoch"]
 
 [sub_resource type="Resource" id="Resource_ckh21"]
@@ -86,6 +88,11 @@ collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_01gjj")
 data = SubResource("Resource_ckh21")
+pickup_scene = ExtResource("4_ijrh4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1560817298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024291992, 0)
+shape = SubResource("CapsuleShape3D_ttpud")
 
 [node name="DebugViewport" type="SubViewport" parent="." unique_id=2086314007]
 transparent_bg = true
@@ -110,10 +117,6 @@ show_percentage = false
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 show_percentage = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1560817298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024291992, 0)
-shape = SubResource("CapsuleShape3D_ttpud")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=469440731]
 flip_h = true

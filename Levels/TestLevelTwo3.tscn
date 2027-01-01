@@ -9,10 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://yybkjmc1so0d" path="res://textures/TCom_Branches0039_1_masked_S.png" id="7_77piu"]
 [ext_resource type="PackedScene" uid="uid://bn00qbqdha0b5" path="res://Scenes/NPC/BaseNPC.tscn" id="9_d1eju"]
 [ext_resource type="PackedScene" uid="uid://rv64feulh6ti" path="res://Scenes/Items/ItemPickup.tscn" id="9_lrl1f"]
-[ext_resource type="Texture2D" uid="uid://bib7ww21dxl0h" path="res://Assets/Art/Sprites/am/AUPKA0.png" id="10_p25kq"]
+[ext_resource type="Resource" uid="uid://bt0p0e2urda2c" path="res://Resources/NPC/guard_magnum.tres" id="10_p25kq"]
 [ext_resource type="PackedScene" uid="uid://cnrq14f0ccpl7" path="res://Scenes/ASCII.tscn" id="10_pnk82"]
-[ext_resource type="Script" uid="uid://c7eg3owewkc20" path="res://Scripts/Items/PickupData.gd" id="11_6783s"]
-[ext_resource type="Texture2D" uid="uid://d28nx13scnkt4" path="res://Assets/Art/Sprites/am/MAGNB0.png" id="12_p25kq"]
+[ext_resource type="Resource" uid="uid://407kr16via5o" path="res://Resources/Pickups/pickup_magnum_ammo.tres" id="11_lrl1f"]
+[ext_resource type="Resource" uid="uid://b65866yaoulol" path="res://Resources/Pickups/pickup_stamina_drink.tres" id="12_p25kq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7a8fh"]
 
@@ -1831,20 +1831,6 @@ points = PackedVector3Array(8, -1, 15.5, 8, -1.5, 15.5, -8, -1, 15.5, -8, -1.5, 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ttpud"]
 height = 9.732272
 
-[sub_resource type="Resource" id="Resource_uxge0"]
-script = ExtResource("11_6783s")
-display_name = "Magnum"
-pickup_type = 3
-icon = ExtResource("10_p25kq")
-weapon_id = "Magnum"
-metadata/_custom_type_script = "uid://c7eg3owewkc20"
-
-[sub_resource type="Resource" id="Resource_f2c81"]
-script = ExtResource("11_6783s")
-icon = ExtResource("12_p25kq")
-instant_use = true
-metadata/_custom_type_script = "uid://c7eg3owewkc20"
-
 [node name="TestLevelTwo" type="Node3D" unique_id=2038518312]
 
 [node name="ASCII" parent="." unique_id=974145003 instance=ExtResource("10_pnk82")]
@@ -3660,21 +3646,24 @@ texture = ExtResource("7_77piu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33994776, 4.563045, 0)
 shape = SubResource("CapsuleShape3D_ttpud")
 
-[node name="ItemPickup" parent="Objects" unique_id=1138546056 instance=ExtResource("9_lrl1f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.565437, 3.6035814, 15.358385)
-data = SubResource("Resource_uxge0")
-
-[node name="ItemPickup2" parent="Objects" unique_id=12273974 instance=ExtResource("9_lrl1f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.447975, 3.6035814, 15.358385)
-data = SubResource("Resource_f2c81")
-
 [node name="NPC" type="Node3D" parent="." unique_id=403233515]
 
 [node name="BaseNPC" parent="NPC" unique_id=1862803270 instance=ExtResource("9_d1eju")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -49.905144, 4.9019065, 0)
+data = ExtResource("10_p25kq")
 
 [node name="BaseNPC2" parent="NPC" unique_id=90152796 instance=ExtResource("9_d1eju")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -29.586771, 4.9019065, 35.96853)
 
 [node name="BaseNPC3" parent="NPC" unique_id=702237830 instance=ExtResource("9_d1eju")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -40.69258, 4.9019065, -13.952681)
+
+[node name="Items" type="Node3D" parent="." unique_id=801068785]
+
+[node name="ItemPickup" parent="Items" unique_id=1138546056 instance=ExtResource("9_lrl1f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.66859, 2.4533453, 13.208048)
+data = ExtResource("11_lrl1f")
+
+[node name="ItemPickup2" parent="Items" unique_id=1342656263 instance=ExtResource("9_lrl1f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.329315, 2.1883903, 17.995214)
+data = ExtResource("12_p25kq")

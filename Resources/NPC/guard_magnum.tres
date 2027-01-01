@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://bt0p0e2urda2c"]
+
+[ext_resource type="Script" uid="uid://c7eg3owewkc20" path="res://Scripts/Items/PickupData.gd" id="1_r4qaf"]
+[ext_resource type="Script" uid="uid://ds63xi4kmrbsk" path="res://Scripts/NPC/NPCData.gd" id="2_5dfk2"]
+[ext_resource type="Resource" uid="uid://c5honab5cay70" path="res://Resources/Pickups/pickup_magnum.tres" id="2_11fuk"]
+
+[resource]
+script = ExtResource("2_5dfk2")
+possible_drops = Array[ExtResource("1_r4qaf")]([ExtResource("2_11fuk")])
+metadata/_custom_type_script = "uid://ds63xi4kmrbsk"

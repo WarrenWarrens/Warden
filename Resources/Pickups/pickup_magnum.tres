@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PickupData" format=3 uid="uid://c5honab5cay70"]
+
+[ext_resource type="Script" uid="uid://c7eg3owewkc20" path="res://Scripts/Items/PickupData.gd" id="1_iw788"]
+[ext_resource type="Texture2D" uid="uid://bib7ww21dxl0h" path="res://Assets/Art/Sprites/am/AUPKA0.png" id="1_pcbr5"]
+
+[resource]
+script = ExtResource("1_iw788")
+display_name = "Magnum"
+pickup_type = 3
+icon = ExtResource("1_pcbr5")
+box_color = Color(0.8509804, 0.21960784, 0.16078432, 1)
+amount = 6
+ammo_type = "magnum"
+weapon_id = "Magnum"
+metadata/_custom_type_script = "uid://c7eg3owewkc20"

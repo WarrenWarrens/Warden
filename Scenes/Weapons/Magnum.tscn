@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvx533ibodpma"]
 
 [ext_resource type="Script" uid="uid://bljpf2dp0vfnn" path="res://Scripts/Weapons/BaseGun.gd" id="1_6wy77"]
-[ext_resource type="Resource" uid="uid://dltprwered3xy" path="res://Resources/Weapons/Magnum.tres" id="2_6wy77"]
+[ext_resource type="Resource" uid="uid://btdtx7bw3yacr" path="res://Resources/Weapons/magnum_data.tres" id="2_6wy77"]
 [ext_resource type="Texture2D" uid="uid://23d3hri7qlim" path="res://Assets/Art/Sprites/am/AUMRA0.png" id="3_r2uxt"]
 [ext_resource type="Texture2D" uid="uid://djc5q0vf1ages" path="res://Assets/Art/Sprites/am/AUEPG0.png" id="4_ei68b"]
 [ext_resource type="Texture2D" uid="uid://ckg68lh5qktxi" path="res://Assets/Art/Sprites/am/AUERA0.png" id="5_3leqh"]

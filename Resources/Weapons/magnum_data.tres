@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GunData" format=3 uid="uid://btdtx7bw3yacr"]
+
+[ext_resource type="Script" uid="uid://bdjxeu54ts425" path="res://Scripts/Weapons/GunData.gd" id="1_jvux2"]
+
+[resource]
+script = ExtResource("1_jvux2")
+weapon_name = "Magunm"
+ammo_type = "magnum"
+damage = 65.0
+mag_size = 7
+range_meters = 45.0
+recoil_kick = Vector2(260, 620)
+weight = 1.8
+metadata/_custom_type_script = "uid://bdjxeu54ts425"
