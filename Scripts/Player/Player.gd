@@ -34,6 +34,7 @@ var original_head_y: float
 
 func _ready() -> void:
 	get_window().grab_focus()
+	PlayerInventory.pickup_feedback.connect(_on_pickup_feedback)
 	weapon_manager.ammo_updated.connect(_on_ammo_updated)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	original_capsule_height = collision_shape.shape.height
@@ -51,6 +52,11 @@ func _process(_delta: float) -> void:
 	var climbing = is_climbing()
 	interact_ray.target_position.z = -8.0 if climbing else -4.0
 	interact_prompt.visible = false
+	
+	if Input.is_action_just_pressed("use_ration"):
+		PlayerInventory.use_item("ration")
+	if Input.is_action_just_pressed("use_stamina"):
+		PlayerInventory.use_item("stamina_drink")
 
 	if interact_ray.is_colliding():
 		var target = interact_ray.get_collider()
@@ -59,6 +65,10 @@ func _process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("switch_weapon") and not climbing and not is_aiming:
 		weapon_manager.switch_next()
+		
+func _on_pickup_feedback(message: String) -> void:
+	print("[PICKUP] ", message)
+	# If you add a Label on your HUD later, fade it in/out here for the classic MGS2 popup!
 
 func _handle_interaction(target: Object, climbing: bool) -> void:
 	var hit_point = interact_ray.get_collision_point()

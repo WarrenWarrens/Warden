@@ -7,8 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://cd2dhbrs1pggl" path="res://textures/concrete1.png" id="6_5xh23"]
 [ext_resource type="Material" uid="uid://bi0bn6r6rs8rj" path="res://textures/grass_snow_03-roughness.tres" id="6_6f3yb"]
 [ext_resource type="Texture2D" uid="uid://yybkjmc1so0d" path="res://textures/TCom_Branches0039_1_masked_S.png" id="7_77piu"]
-[ext_resource type="PackedScene" uid="uid://bn00qbqdha0b5" path="res://BaseNPC.tscn" id="9_d1eju"]
+[ext_resource type="PackedScene" uid="uid://bn00qbqdha0b5" path="res://Scenes/NPC/BaseNPC.tscn" id="9_d1eju"]
+[ext_resource type="PackedScene" uid="uid://rv64feulh6ti" path="res://Scenes/Items/ItemPickup.tscn" id="9_lrl1f"]
+[ext_resource type="Texture2D" uid="uid://bib7ww21dxl0h" path="res://Assets/Art/Sprites/am/AUPKA0.png" id="10_p25kq"]
 [ext_resource type="PackedScene" uid="uid://cnrq14f0ccpl7" path="res://Scenes/ASCII.tscn" id="10_pnk82"]
+[ext_resource type="Script" uid="uid://c7eg3owewkc20" path="res://Scripts/Items/PickupData.gd" id="11_6783s"]
+[ext_resource type="Texture2D" uid="uid://d28nx13scnkt4" path="res://Assets/Art/Sprites/am/MAGNB0.png" id="12_p25kq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7a8fh"]
 
@@ -1827,6 +1831,20 @@ points = PackedVector3Array(8, -1, 15.5, 8, -1.5, 15.5, -8, -1, 15.5, -8, -1.5, 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ttpud"]
 height = 9.732272
 
+[sub_resource type="Resource" id="Resource_uxge0"]
+script = ExtResource("11_6783s")
+display_name = "Magnum"
+pickup_type = 3
+icon = ExtResource("10_p25kq")
+weapon_id = "Magnum"
+metadata/_custom_type_script = "uid://c7eg3owewkc20"
+
+[sub_resource type="Resource" id="Resource_f2c81"]
+script = ExtResource("11_6783s")
+icon = ExtResource("12_p25kq")
+instant_use = true
+metadata/_custom_type_script = "uid://c7eg3owewkc20"
+
 [node name="TestLevelTwo" type="Node3D" unique_id=2038518312]
 
 [node name="ASCII" parent="." unique_id=974145003 instance=ExtResource("10_pnk82")]
@@ -3641,6 +3659,14 @@ texture = ExtResource("7_77piu")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Tree" unique_id=650259646]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33994776, 4.563045, 0)
 shape = SubResource("CapsuleShape3D_ttpud")
+
+[node name="ItemPickup" parent="Objects" unique_id=1138546056 instance=ExtResource("9_lrl1f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.565437, 3.6035814, 15.358385)
+data = SubResource("Resource_uxge0")
+
+[node name="ItemPickup2" parent="Objects" unique_id=12273974 instance=ExtResource("9_lrl1f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.447975, 3.6035814, 15.358385)
+data = SubResource("Resource_f2c81")
 
 [node name="NPC" type="Node3D" parent="." unique_id=403233515]
 

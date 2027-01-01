@@ -22,6 +22,9 @@ enum State {
 @onready var health_bar: ProgressBar = $DebugViewport/VBoxContainer/HealthBar
 @onready var stamina_bar: ProgressBar = $DebugViewport/VBoxContainer/StaminaBar
 
+@export var pickup_scene: PackedScene
+var has_dropped_loot: bool = false
+
 var debug_standing_y: float = 0.0
 
 var state: State = State.CONSCIOUS
@@ -140,6 +143,7 @@ func _process_stamina_drains(delta: float) -> void:
 func _fall_asleep() -> void:
 	if state != State.CONSCIOUS:
 		return
+	_try_drop_loot()
 	state = State.ASLEEP
 	active_stamina_drains.clear()
 	sleep_timer = data.sleep_duration if data else 10.0
@@ -160,6 +164,7 @@ func _die() -> void:
 	state = State.DEAD
 	active_stamina_drains.clear()
 	sleep_timer = 0.0
+	_try_drop_loot()
 
 	sprite.play("downed")
 	_set_standing_collision(false)
@@ -217,3 +222,19 @@ func _update_debug_ui() -> void:
 			state_label.text = "DEAD"
 			state_label.modulate = Color(1.0, 0.35, 0.35)
 			debug_sprite.position.y = debug_standing_y * 0.55
+			
+func _try_drop_loot() -> void:
+	if has_dropped_loot or not pickup_scene or not data:
+		return
+	if data.possible_drops.is_empty():
+		return
+
+	has_dropped_loot = true
+	if randf() > data.drop_chance:
+		return
+
+	var chosen_drop: PickupData = data.possible_drops.pick_random()
+	var pickup := pickup_scene.instantiate() as ItemPickup
+	get_tree().current_scene.add_child(pickup)
+	pickup.global_position = global_position + Vector3(0.0, 0.2, 0.0)
+	pickup.setup(chosen_drop, true)

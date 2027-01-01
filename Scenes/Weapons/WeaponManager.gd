@@ -21,19 +21,25 @@ func _process(_delta: float) -> void:
 		crosshair.global_position = get_viewport().get_visible_rect().size * 0.5
 		
 func _ready() -> void:
-	crosshair.centered = true
 	default_crosshair_texture = crosshair.texture
 	crosshair.visible = false
+	crosshair.centered = true
 
-	# Auto-discover all weapon children (skipping WeaponHUD)
 	for child in get_children():
 		if child is Node3D:
 			weapons.append(child)
+			_set_weapon_active(child, false) # Start everything hidden
 			if child.has_signal("ammo_changed"):
 				child.ammo_changed.connect(_on_weapon_ammo_changed)
 
-	if weapons.size() > 0:
-		equip_weapon(0)
+	PlayerInventory.weapon_unlocked.connect(_on_weapon_unlocked)
+	PlayerInventory.ammo_changed.connect(_on_reserve_ammo_changed)
+
+	# Equip the first unlocked weapon
+	for i in range(weapons.size()):
+		if PlayerInventory.has_weapon(weapons[i].name):
+			equip_weapon(i)
+			break
 
 func get_current_weapon() -> Node:
 	if weapons.is_empty():
@@ -49,8 +55,23 @@ func can_switch() -> bool:
 func switch_next() -> void:
 	if weapons.size() <= 1 or not can_switch():
 		return
-	current_index = (current_index + 1) % weapons.size()
-	equip_weapon(current_index)
+
+	# Cycle forward until we hit the next unlocked weapon
+	for step in range(1, weapons.size()):
+		var next_idx = (current_index + step) % weapons.size()
+		if PlayerInventory.has_weapon(weapons[next_idx].name):
+			equip_weapon(next_idx)
+			return
+
+func _on_weapon_unlocked(weapon_id: String) -> void:
+	# Optional: print or auto-equip here if you want; right now it adds to your rotation
+	print("Unlocked weapon: ", weapon_id)
+	
+func _on_reserve_ammo_changed(_ammo_type: String, _new_amount: int) -> void:
+	# Refresh the "mag / reserve" HUD right away when walking over an ammo box
+	var current = get_current_weapon()
+	if current and current.get("is_gun") == true and current.has_method("get_ammo_display"):
+		ammo_updated.emit(current.get_ammo_display(), true)
 
 func equip_current() -> void:
 	if weapons.size() > 0:

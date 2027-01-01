@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://rv64feulh6ti"]
+
+[ext_resource type="Script" uid="uid://bgdbdwe14jhr7" path="res://Scenes/Items/ItemPickup.gd" id="1_u1r6s"]
+[ext_resource type="Texture2D" uid="uid://b3b6i1ot4lslj" path="res://Assets/Art/Sprites/am/AMSMA0.png" id="2_uxge0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ttpud"]
+radius = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_ttpud"]
+size = Vector3(0.35, 0.25, 0.35)
+
+[node name="ItemPickup" type="Area3D" unique_id=1138546056]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_u1r6s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=290757198]
+shape = SubResource("SphereShape3D_ttpud")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=1130505647]
+
+[node name="BoxMesh" type="MeshInstance3D" parent="VisualRoot" unique_id=2055647953]
+mesh = SubResource("BoxMesh_ttpud")
+
+[node name="Sprite3D" type="Sprite3D" parent="VisualRoot" unique_id=764449663]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("2_uxge0")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=891457987]
+light_energy = 0.6
+omni_range = 1.5
